@@ -25,7 +25,7 @@ Herkese açık site ekran görüntüleri, 18 Aralık 2026 tarihinde güncel site
 
 | CVera | MERIDIAN |
 | --- | --- |
-| ![CVera proje sayfası; güncel ekran görüntüsü ve kullanılan teknolojiler](docs/screenshots/project-detail.png) | ![MERIDIAN proje sayfası; yörünge sistemleri deneyimi](docs/screenshots/project-meridian.png) |
+| ![CVera proje sayfası; güncel ekran görüntüsü ve kullanılan teknolojiler](docs/screenshots/project-detail.png) | ![MERIDIAN proje sayfası; Dünya üzerinde gün doğumu](docs/screenshots/project-meridian.png) |
 
 | LearnToPoker | MediMind AI |
 | --- | --- |
