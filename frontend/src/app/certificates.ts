@@ -131,7 +131,7 @@ const LIST: Certificate[] = [
     issued: [2026, 11],
     expires: [2028, 11],
     credentialId: '333463942OCI26CAA',
-    url: null,
+    url: 'https://catalog-education.oracle.com/ords/certview/sharebadge?id=4B9D9AAAA354A1ADA1C321C19D62F43070D35FB193A4768E9CC2D21BAD6F05C0',
     skills: ['Oracle Cloud Infrastructure', 'Cloud Computing'],
     badge: '/certificates/oci-architect-associate',
   },
