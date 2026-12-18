@@ -84,7 +84,7 @@ const LIST: Certificate[] = [
     credentialId: null,
     url: null,
     skills: ['Java'],
-    badge: null,
+    badge: '/certificates/oracle-java-explorer',
     note: {
       en: 'Foundational Java: writing and running programs, text and numbers, classes and objects. Learning path and assessment completed.',
       tr: 'Temel Java: program yazma ve çalıştırma, metin ve sayılar, sınıflar ve nesneler. Öğrenme yolu ve değerlendirme tamamlandı.',
