@@ -8,7 +8,7 @@ class PortfolioProject extends Model
 {
     protected $fillable = [
         'slug', 'repo', 'extra_repos', 'visible', 'featured', 'sort',
-        'image', 'demo_url', 'demo', 'year', 'wip', 'stack', 'texts',
+        'image', 'demo_url', 'demo', 'year', 'started_on', 'updated_on', 'wip', 'stack', 'texts',
     ];
 
     protected function casts(): array
@@ -20,6 +20,8 @@ class PortfolioProject extends Model
             'visible' => 'boolean',
             'featured' => 'boolean',
             'wip' => 'boolean',
+            'started_on' => 'date:Y-m-d',
+            'updated_on' => 'date:Y-m-d',
         ];
     }
 }

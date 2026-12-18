@@ -6,6 +6,7 @@
   <meta name="robots" content="noindex, nofollow">
   <title>@yield('title', 'Portfolyo paneli')</title>
   <style>
+    :root { color-scheme: light dark; }
     :root { --paper:#f4f1ea; --ink:#1a1917; --ink-2:#5c5955; --rule:#d9d4c7; --accent:#a23e2a; --ok:#2f6b3a; }
     @media (prefers-color-scheme: dark) {
       :root { --paper:#151412; --ink:#ece8df; --ink-2:#9e9a91; --rule:#2e2c28; --accent:#d86a4c; --ok:#6fbf7d; }
@@ -21,7 +22,7 @@
     .flash { padding: .6rem .8rem; border: 1px solid var(--rule); margin: 1rem 0; }
     .flash.ok { border-color: var(--ok); }
     .flash.error { border-color: var(--accent); color: var(--accent); }
-    input[type=text], input[type=email], input[type=password], input[type=number], input[type=url], textarea {
+    input[type=text], input[type=email], input[type=password], input[type=number], input[type=url], input[type=date], textarea {
       width: 100%; padding: .45rem .55rem; border: 1px solid var(--rule); background: transparent; color: inherit; font: inherit;
     }
     textarea { min-height: 5rem; }
