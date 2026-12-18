@@ -5,7 +5,11 @@
 //   demos/<name>.webp         animated, at most 1280 px wide (project page)
 //   demos/<name>-poster.webp  first frame, shown when motion is reduced
 // Output goes to public/projects; the sources are never published.
-// Demos are skipped while their output is newer than the source; pass --force to redo them.
+// Certificate badges (assets-src/certificates/*.png, as rendered on each issuer's
+// verification page) go to public/certificates:
+//   <name>-640.webp  640 px wide (wide screens and 2x displays)
+//   <name>-320.webp  320 px wide
+// Demos and badges are skipped while their output is newer than the source; pass --force to redo them.
 import { readdirSync, mkdirSync, lstatSync, statSync, existsSync } from 'node:fs';
 import { join, parse } from 'node:path';
 import sharp from 'sharp';
@@ -88,5 +92,32 @@ if (demos.length > 0 && !isLinked(demoOut)) {
     await open({ animated: true }).resize(resize).webp({ quality: 75, effort: 5, loop: 0 }).toFile(anim);
     await open({ pages: 1 }).resize(resize).webp({ quality: 82 }).toFile(poster);
     console.log(`demos/${name}`.padEnd(24), `${kb(input)} ->`, `${kb(anim)} / poster ${kb(poster)}`);
+  }
+}
+
+const badgeSrc = 'assets-src/certificates';
+const badgeOut = 'public/certificates';
+if (!isLinked(badgeSrc) && existsSync(badgeSrc) && !isLinked(badgeOut)) {
+  mkdirSync(badgeOut, { recursive: true });
+  for (const file of readdirSync(badgeSrc)) {
+    const { name, ext } = parse(file);
+    if (!/\.(png|jpe?g|webp)$/i.test(ext)) continue;
+    if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(name)) {
+      console.warn(`skipped badge ${file}: name must be kebab-case`);
+      continue;
+    }
+    const input = join(badgeSrc, file);
+    if (isLinked(input) || !statSync(input).isFile()) continue;
+    const sizes = [320, 640].map((width) => ({ width, file: join(badgeOut, `${name}-${width}.webp`) }));
+    if (sizes.some(({ file }) => isLinked(file))) continue;
+    const fresh = sizes.every(({ file }) => existsSync(file) && statSync(file).mtimeMs >= statSync(input).mtimeMs);
+    if (!force && fresh) {
+      console.log(`certificates/${name}`.padEnd(24), 'up to date');
+      continue;
+    }
+    for (const { width, file } of sizes) {
+      await sharp(input).resize({ width, withoutEnlargement: true }).webp({ quality: 82 }).toFile(file);
+    }
+    console.log(`certificates/${name}`.padEnd(24), `${kb(input)} ->`, sizes.map(({ file }) => kb(file)).join(' / '));
   }
 }
