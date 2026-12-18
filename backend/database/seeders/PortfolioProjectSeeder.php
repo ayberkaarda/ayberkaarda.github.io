@@ -25,6 +25,8 @@ class PortfolioProjectSeeder extends Seeder
                     'demo_url' => $item['demoUrl'] ?? null,
                     'demo' => $item['demo'] ?? null,
                     'year' => $item['year'],
+                    'started_on' => $item['startedOn'] ?? null,
+                    'updated_on' => $item['updatedOn'] ?? null,
                     'wip' => $item['wip'],
                     'stack' => $item['stack'],
                     'texts' => $item['texts'],

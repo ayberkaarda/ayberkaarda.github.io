@@ -21,6 +21,7 @@ import { SeoService } from '../seo.service';
 import { HeroSection } from '../sections/hero';
 import { ProjectsSection } from '../sections/projects';
 import { ExperienceSection } from '../sections/experience';
+import { CertificatesSection } from '../sections/certificates';
 import { SkillsSection } from '../sections/skills';
 import { ContactSection } from '../sections/contact';
 
@@ -32,6 +33,7 @@ import { ContactSection } from '../sections/contact';
     HeroSection,
     ProjectsSection,
     ExperienceSection,
+    CertificatesSection,
     SkillsSection,
     ContactSection,
   ],
@@ -43,6 +45,7 @@ import { ContactSection } from '../sections/contact';
       <app-hero [lang]="lang()" />
       <app-projects [lang]="lang()" />
       <app-experience [lang]="lang()" />
+      <app-certificates [lang]="lang()" />
       <app-skills [lang]="lang()" />
       <app-contact [lang]="lang()" />
     </main>

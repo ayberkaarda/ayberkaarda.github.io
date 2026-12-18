@@ -19,7 +19,7 @@ Ayberk Arda'nın kişisel portfolyo sitesi; canlı adres **https://ayberkaarda.g
 | --- | --- |
 | ![Punk temada ana sayfa girişi: kesik dergi harfleriyle ad, Ben-Day noktaları ve bantlanmış kâğıt kartlar](docs/screenshots/hero-punk.png) | <img src="docs/screenshots/mobile-punk.png" width="300" alt="390 px genişliğinde telefon ekranında ana sayfa, punk tema"> |
 
-Herkese açık site ekran görüntüleri, 16 Ekim 2026 tarihinde güncel üretim derlemesinin İngilizce sürümünden 1440 × 1000 (masaüstü) ve 390 × 844 (mobil) boyutlarında alınmıştır. Görseller header’daki animasyon switch’ini ve yeni eklenen CVera, MERIDIAN ve LearnToPoker projelerini içerir. Punk tema görüntüleri 22 Ekim 2026’da aynı boyutlarda eklenmiştir.
+Herkese açık site ekran görüntüleri, 18 Aralık 2026 tarihinde güncel sitenin üretim derlemesinin İngilizce sürümünden 1440 × 1000 (masaüstü) ve 390 × 844 (mobil) boyutlarında, koyu, açık ve punk temalarda alınmıştır.
 
 ### Proje sayfaları
 
@@ -33,7 +33,11 @@ Herkese açık site ekran görüntüleri, 16 Ekim 2026 tarihinde güncel üretim
 
 ![CVera detay bölümleri; öne çıkanlar, genel bakış ve CV analizi özellikleri](docs/screenshots/project-sections.png)
 
-Portfolyoda şu anda 28 proje listelenir. Aralık 2026 güncellemesiyle Flowyard, Chokepoint, Rankwise, Orrery, Tickforge, Keystone ERP (masaüstü istemcisiyle), Verdict, Stratum, Lattice, Pulseboard, Vitadelta, The Answer Workshop ve Mobiles 5-in-One eklendi; mevcut kayıtlar güncel depolarına göre yenilendi. Herkese açık bir yayını olan projelerde "Canlı demo" bağlantısı, Flowyard, Chokepoint, Rankwise ve Verdict sayfalarında ise hareketli bir demo kaydı gösterilir.
+| Demo kaydı | Sertifikalar |
+| --- | --- |
+| ![Flowyard proje sayfası; hareketli demo kaydı ve durdurma düğmesi](docs/screenshots/project-demo.png) | ![Açık temada sertifikalar sayfası; kuruma göre gruplanmış, doğrulama bağlantılı](docs/screenshots/certificates.png) |
+
+Portfolyoda şu anda 36 proje listelenir. Aralık 2026 güncellemeleriyle Flowyard, Chokepoint, Rankwise, Orrery, Tickforge, Keystone ERP (masaüstü istemcisiyle), Verdict, Stratum, Lattice, Pulseboard, Vitadelta, The Answer Workshop, Mobiles 5-in-One ve sekiz C# WinForms uygulaması (Film Kiralama, Araç Kiralama, Hastane Randevu, Etkinlik Yönetimi, Kütüphane Yönetimi, Online Eğitim, Sağlık Takip ve Spor Takip) eklendi; mevcut kayıtlar güncel depolarına göre yenilendi. Her proje ilk commit’inden son commit’ine kadar geçen dönemi gösterir. Herkese açık bir yayını olan projelerde "Canlı demo" düğmesi, Flowyard, Chokepoint, Rankwise ve Verdict sayfalarında ise hareketli bir demo kaydı gösterilir.
 
 ### Yerel yönetim paneli
 
@@ -50,16 +54,17 @@ Yönetim panelinin arayüzü Türkçedir. Bu önceki panel görüntüsü yöneti
 - Açık, koyu ve punk tema; header'daki üç seçenekli menüden (mobil menüde buton grubundan) seçilir. Ziyaretçi seçim yapana kadar tema sistem ayarını (açık ya da koyu) izler; satır içi bir betik temayı ilk boyamadan önce uygular.
 - Punk tema, Spider-Verse filmlerinden esinlenen bir fanzin kolajıdır: fotokopi greni, Ben-Day noktaları, kesik dergi harfleriyle ad, bantlanmış kâğıt kartlar, yırtık kâğıt Deneyim bandı ve düşük kare hızında kesik kesik titreme. Yeni font eklemez, mevcut Archivo değişken fontunu kullanır; animasyonlar kapalıyken titreme durur.
 - Masaüstü ve mobil header’da erişilebilir animasyon aç/kapat switch’i. Kullanıcı seçim yapana kadar sistemin hareket tercihini izler. Açık veya kapalı seçimi sistem ayarının önüne geçer, yerel olarak kaydedilir ve proje sayfalarında korunur; footer’da artık hareket kontrolü bulunmaz.
-- Ana sayfa bölümleri: giriş, projeler, deneyim, yetenekler, iletişim.
+- Ana sayfa bölümleri: giriş, projeler, deneyim, sertifikalar, yetenekler, iletişim.
+- Kuruma göre gruplanmış bir sertifikalar sayfası (`/<dil>/certificates/`): veriliş ayı, yeterlilik kimliği ve veren kurumun kendi doğrulama sayfasına bağlantı.
 - Geniş ekranlarda öne çıkan proje kartları girişte yelpaze olarak başlar ve kaydırdıkça proje ızgarasına yerleşir. Sahne kodu ayrı, tembel yüklenen bir parçadır; dar ekranlarda ve hareket azaltma tercihinde yüklenmez.
-- Her proje için bir sayfa (`/<dil>/projects/<slug>/`): özet, görsel, teknolojiler, bağlantılar, öne çıkanlar, isteğe bağlı detay bölümleri ve önceki/sonraki gezinmesi.
+- Her proje için bir sayfa (`/<dil>/projects/<slug>/`): özet, ilk ve son commit arasındaki dönem, görsel, isteğe bağlı canlı demo düğmesi ve demo kaydı, teknolojiler, bağlantılar, öne çıkanlar, isteğe bağlı detay bölümleri ve önceki/sonraki gezinmesi.
 - Sayfa başlığı, açıklama, kanonik adres ve `hreflang` bağlantıları dile göre ayarlanır.
 
 **Yönetim paneli (`backend/`)**
 
 - Laravel 12, SQLite ve Blade görünümleri. Yalnızca localhost üzerinde çalışır.
 - Hesabın herkese açık GitHub depolarını listeler. Yeni bir depo siteye kendiliğinden eklenmez; panelden eklenmesi gerekir ve görünür yapılana kadar gizli kalır.
-- Proje başına: görünür, öne çıkan ve geliştiriliyor işaretleri, sıra, yıl, teknolojiler; dört dilde ad, özet, açıklama, öne çıkanlar ve detay.
+- Proje başına: görünür, öne çıkan ve geliştiriliyor işaretleri, sıra, yıl, ilk ve son commit tarihleri, canlı demo adresi, demo kaydı, teknolojiler; dört dilde ad, özet, açıklama, öne çıkanlar ve detay.
 - `php artisan portfolio:export` görünür projeleri `frontend/public/data/projects.json` dosyasına yazar.
 - İsteğe bağlı **Yayınla** düğmesi yalnızca bu dosyayı commit edip push eder. Varsayılan olarak kapalıdır.
 

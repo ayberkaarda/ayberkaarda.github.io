@@ -74,6 +74,19 @@
 
         <div class="grid">
           <div>
+            <label for="started-on-{{ $p->id }}">İlk commit</label>
+            <input type="date" id="started-on-{{ $p->id }}" name="started_on"
+              value="{{ $fieldValue('started_on', $p->started_on?->format('Y-m-d')) }}">
+          </div>
+          <div>
+            <label for="updated-on-{{ $p->id }}">Son commit</label>
+            <input type="date" id="updated-on-{{ $p->id }}" name="updated_on"
+              value="{{ $fieldValue('updated_on', $p->updated_on?->format('Y-m-d')) }}">
+          </div>
+        </div>
+
+        <div class="grid">
+          <div>
             <label for="demo-url-{{ $p->id }}">Canlı demo adresi (isteğe bağlı, yalnızca https)</label>
             <input type="url" id="demo-url-{{ $p->id }}" name="demo_url" maxlength="255" placeholder="https://proje.vercel.app"
               value="{{ $fieldValue('demo_url', $p->demo_url) }}">

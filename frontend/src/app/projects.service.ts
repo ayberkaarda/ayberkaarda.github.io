@@ -3,6 +3,7 @@ import { Injectable, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { catchError, map, of } from 'rxjs';
 import type { Lang } from './i18n';
+import { isoDay } from './project-dates';
 
 /** One block of a details section, parsed by the admin export from its markdown-lite source. */
 export type DetailBlock = { type: 'p'; text: string } | { type: 'ul'; items: string[] };
@@ -26,6 +27,10 @@ export interface Project {
   slug: string;
   featured: boolean;
   year: number | null;
+  /** Day of the first commit (YYYY-MM-DD); missing or null when unknown. */
+  startedOn?: string | null;
+  /** Day of the latest commit (YYYY-MM-DD); missing or null when unknown. */
+  updatedOn?: string | null;
   wip: boolean;
   image: string | null;
   /** Live deployment (https only); missing or null when there is none. */
@@ -54,6 +59,14 @@ function safeDemoUrl(value: unknown): string | null {
   }
 }
 
+/** Malformed days are dropped; a pair in the wrong order is dropped as a whole. */
+function commitDays(p: Project): Pick<Project, 'startedOn' | 'updatedOn'> {
+  const startedOn = isoDay(p.startedOn);
+  const updatedOn = isoDay(p.updatedOn);
+  if (startedOn && updatedOn && updatedOn < startedOn) return { startedOn: null, updatedOn: null };
+  return { startedOn, updatedOn };
+}
+
 /**
  * Reads data/projects.json, which the Laravel admin panel generates.
  * Only projects marked visible there are ever in that file.
@@ -68,6 +81,7 @@ export class ProjectsService {
       map((res): Project[] =>
         res.projects.map((p) => ({
           ...p,
+          ...commitDays(p),
           image: p.image?.replace(/^\//, '') ?? null,
           demoUrl: safeDemoUrl(p.demoUrl),
           demo:

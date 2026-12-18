@@ -99,6 +99,9 @@ class ProjectController extends Controller
         $rules = [
             'sort' => ['required', 'integer', 'min:0'],
             'year' => ['nullable', 'integer', 'min:2000', 'max:2100'],
+            // Day of the first and of the latest commit.
+            'started_on' => ['nullable', 'date_format:Y-m-d'],
+            'updated_on' => ['nullable', 'date_format:Y-m-d', 'after_or_equal:started_on'],
             'stack' => ['nullable', 'string', 'max:300'],
             // Live deployment: https only, a plain host (no user info) and no whitespace.
             'demo_url' => [
@@ -127,7 +130,11 @@ class ProjectController extends Controller
             $rules["texts.$lang.highlights"] = ['nullable', 'string', 'max:1500'];
             $rules["texts.$lang.details"] = ['nullable', 'string', 'max:'.DetailParser::MAX_LENGTH];
         }
-        $data = $request->validate($rules);
+        $data = $request->validate($rules, [
+            'started_on.date_format' => 'İlk commit tarihi YYYY-AA-GG biçiminde olmalıdır.',
+            'updated_on.date_format' => 'Son commit tarihi YYYY-AA-GG biçiminde olmalıdır.',
+            'updated_on.after_or_equal' => 'Son commit tarihi ilk commit tarihinden önce olamaz.',
+        ]);
 
         $texts = collect($data['texts'])->map(fn ($t) => [
             'name' => trim($t['name']),
@@ -144,6 +151,8 @@ class ProjectController extends Controller
             'wip' => $request->boolean('wip'),
             'sort' => $data['sort'],
             'year' => $data['year'] ?? null,
+            'started_on' => $data['started_on'] ?? null,
+            'updated_on' => $data['updated_on'] ?? null,
             'demo_url' => $data['demo_url'] ?? null,
             'demo' => $data['demo'] ?? null,
             'stack' => collect(explode(',', (string) ($data['stack'] ?? '')))

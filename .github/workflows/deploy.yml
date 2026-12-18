@@ -105,6 +105,16 @@ jobs:
               });
             }
           }
+          // Optional first and latest commit days: real calendar dates as YYYY-MM-DD, in order.
+          const isDay = (v) => {
+            if (typeof v !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(v)) return false;
+            const d = new Date(v + "T00:00:00Z");
+            return !isNaN(d.getTime()) && d.toISOString().slice(0, 10) === v;
+          };
+          ["startedOn", "updatedOn"].forEach((k) => {
+            if (p[k] !== undefined && p[k] !== null && !isDay(p[k])) errors.push(id + ": invalid " + k + " " + JSON.stringify(p[k]));
+          });
+          if (isDay(p.startedOn) && isDay(p.updatedOn) && p.updatedOn < p.startedOn) errors.push(id + ": updatedOn " + p.updatedOn + " is before startedOn " + p.startedOn);
           if (typeof p.image !== "string") { errors.push(id + ": image missing"); return; }
           if (!/^\/projects\/[a-z0-9-]+\.[A-Za-z]+$/.test(p.image)) { errors.push(id + ": unexpected image path " + JSON.stringify(p.image)); return; }
           // Same derivation as the site: full() in pages/project.ts, thumb() in pages/home.ts.
@@ -169,6 +179,12 @@ jobs:
             mkdir -p "$l"
             cp index.html "$l/index.html"
             count=$((count + 1))
+            # Static pages that exist in every language.
+            for p in certificates; do
+              mkdir -p "$l/$p"
+              cp index.html "$l/$p/index.html"
+              count=$((count + 1))
+            done
             for s in $slugs; do
               [[ "$s" =~ ^[a-z0-9-]+$ ]] || { echo "::error::invalid slug: $s"; exit 1; }
               mkdir -p "$l/projects/$s"

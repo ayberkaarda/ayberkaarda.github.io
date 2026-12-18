@@ -18,7 +18,14 @@ export const LOCALE: Record<Lang, string> = {
 
 export interface UiStrings {
   skip: string;
-  nav: { experience: string; projects: string; skills: string; education: string; contact: string };
+  nav: {
+    experience: string;
+    projects: string;
+    certificates: string;
+    skills: string;
+    education: string;
+    contact: string;
+  };
   fact: {
     role: string;
     location: string;
@@ -68,6 +75,7 @@ export const ui: Record<Lang, UiStrings> = {
     nav: {
       experience: 'Experience',
       projects: 'Projects',
+      certificates: 'Certificates',
       skills: 'Skills',
       education: 'Education',
       contact: 'Contact',
@@ -116,6 +124,7 @@ export const ui: Record<Lang, UiStrings> = {
     nav: {
       experience: 'Deneyim',
       projects: 'Projeler',
+      certificates: 'Sertifikalar',
       skills: 'Yetenekler',
       education: 'Eğitim',
       contact: 'İletişim',
@@ -165,6 +174,7 @@ export const ui: Record<Lang, UiStrings> = {
     nav: {
       experience: 'Expérience',
       projects: 'Projets',
+      certificates: 'Certifications',
       skills: 'Compétences',
       education: 'Formation',
       contact: 'Contact',
@@ -214,6 +224,7 @@ export const ui: Record<Lang, UiStrings> = {
     nav: {
       experience: 'Erfahrung',
       projects: 'Projekte',
+      certificates: 'Zertifikate',
       skills: 'Kenntnisse',
       education: 'Ausbildung',
       contact: 'Kontakt',

@@ -40,6 +40,9 @@ class PortfolioExport extends Command
                 'slug' => $p->slug,
                 'featured' => $p->featured,
                 'year' => $p->year,
+                // First and latest commit day (YYYY-MM-DD); the site shows the span between them.
+                'startedOn' => $p->started_on?->format('Y-m-d'),
+                'updatedOn' => $p->updated_on?->format('Y-m-d'),
                 'wip' => $p->wip,
                 'image' => $p->image ? '/projects/'.$p->image : null,
                 'demoUrl' => $p->demo_url ?: null,

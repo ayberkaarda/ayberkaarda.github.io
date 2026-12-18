@@ -19,7 +19,7 @@ Personal portfolio of Ayberk Arda, live at **https://ayberkaarda.github.io**. Th
 | --- | --- |
 | ![Home page hero in the punk theme: the name in cut-out letters, halftone dots and taped paper cards](docs/screenshots/hero-punk.png) | <img src="docs/screenshots/mobile-punk.png" width="300" alt="Home page on a 390 px wide phone screen, punk theme"> |
 
-The public-site screenshots were captured from the current production build in English on 16 October 2026 at 1440 × 1000 (desktop) and 390 × 844 (mobile). They include the header animation switch and the newly added CVera, MERIDIAN and LearnToPoker projects. The punk-theme screenshots were added on 22 October 2026 at the same sizes.
+The public-site screenshots were captured from a production build of the current site in English on 18 December 2026 at 1440 × 1000 (desktop) and 390 × 844 (mobile), in the dark, light and punk themes.
 
 ### Project pages
 
@@ -33,7 +33,11 @@ The public-site screenshots were captured from the current production build in E
 
 ![CVera detail sections with highlights, the overview and CV analysis features](docs/screenshots/project-sections.png)
 
-The portfolio currently lists 28 projects. The December 2026 update added Flowyard, Chokepoint, Rankwise, Orrery, Tickforge, Keystone ERP (with its desktop client), Verdict, Stratum, Lattice, Pulseboard, Vitadelta, The Answer Workshop and Mobiles 5-in-One, and refreshed the existing entries against their current repositories. Projects with a public deployment show a "Live demo" link, and Flowyard, Chokepoint, Rankwise and Verdict show an animated demo recording on their project pages.
+| Demo recording | Certificates |
+| --- | --- |
+| ![Flowyard project page with its animated demo recording and the stop control](docs/screenshots/project-demo.png) | ![Certificates page in the light theme, grouped by issuer with verify links](docs/screenshots/certificates.png) |
+
+The portfolio currently lists 36 projects. The December 2026 updates added Flowyard, Chokepoint, Rankwise, Orrery, Tickforge, Keystone ERP (with its desktop client), Verdict, Stratum, Lattice, Pulseboard, Vitadelta, The Answer Workshop, Mobiles 5-in-One and eight C# WinForms applications (Film Kiralama, Araç Kiralama, Hastane Randevu, Etkinlik Yönetimi, Kütüphane Yönetimi, Online Eğitim, Sağlık Takip and Spor Takip), and refreshed the existing entries against their current repositories. Every project shows the period from its first to its last commit. Projects with a public deployment show a "Live demo" button, and Flowyard, Chokepoint, Rankwise and Verdict show an animated demo recording on their project pages.
 
 ### Local admin panel
 
@@ -50,16 +54,17 @@ The admin panel interface is in Turkish. This earlier admin screenshot is retain
 - Light, dark and punk themes, chosen from a three-option menu in the header (a button group in the mobile menu). The theme follows the system setting (light or dark) until the visitor picks one; an inline script applies it before the first paint.
 - The punk theme is a zine collage inspired by the Spider-Verse films: photocopy grain, halftone dots, the name in cut-out letters, taped paper cards, a torn-paper Experience band and stepped low-frame-rate jitter. It uses the existing self-hosted Archivo variable font, and its jitter stops when animations are off.
 - An accessible animation on/off switch in the desktop and mobile header. It follows the system motion preference until the visitor explicitly chooses on or off. That choice overrides the system setting, is saved locally and stays consistent across project pages; the footer no longer contains a motion control.
-- Home page sections: hero, projects, experience, skills, contact.
+- Home page sections: hero, projects, experience, certificates, skills, contact.
+- A certificates page (`/<lang>/certificates/`) grouped by issuer, with the issue month, credential ID and a link to the issuer's own verification page.
 - On wide screens, the featured project cards start as a fan in the hero and move into the project grid while scrolling. The scene code is a separate lazy chunk and is not loaded on narrow screens or with reduced motion.
-- A page per project (`/<lang>/projects/<slug>/`) with summary, image, stack, links, highlights, optional detail sections and previous/next navigation.
+- A page per project (`/<lang>/projects/<slug>/`) with summary, the period from first to last commit, image, optional live demo button and demo recording, stack, links, highlights, optional detail sections and previous/next navigation.
 - Page title, description, canonical URL and `hreflang` links are set per language.
 
 **Admin panel (`backend/`)**
 
 - Laravel 12 with SQLite and Blade views. Runs on localhost only.
 - Lists the account's public GitHub repositories. A new repository is not added to the site on its own; it must be added in the panel and is hidden until marked visible.
-- Per project: visible, featured and work-in-progress flags, order, year, stack, and name, summary, description, highlights and details in four languages.
+- Per project: visible, featured and work-in-progress flags, order, year, first and last commit dates, live demo URL, demo recording, stack, and name, summary, description, highlights and details in four languages.
 - `php artisan portfolio:export` writes the visible projects to `frontend/public/data/projects.json`.
 - Optional **Publish** button that commits and pushes only that file. It is off by default.
 

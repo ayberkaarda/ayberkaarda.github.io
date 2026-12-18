@@ -10,7 +10,7 @@ import { Reveal } from '../reveal';
   template: `
     <section id="contact" class="section" aria-labelledby="h-contact">
       <div class="container">
-        <p class="section-num" reveal>04 — {{ t().nav.contact }}</p>
+        <p class="section-num" reveal>05 — {{ t().nav.contact }}</p>
         <h2 id="h-contact" class="display contact-title" reveal revealKind="heading">{{ t().contact.title }}</h2>
         <a class="contact-email" [href]="'mailto:' + person.email">{{ person.email }}</a>
         <div class="contact-links">

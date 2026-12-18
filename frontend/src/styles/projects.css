@@ -53,19 +53,27 @@
   padding: 0 var(--space-1) var(--space-1);
 }
 
+/* Number, build period and status. The period never breaks inside itself. */
 .card-meta {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  column-gap: var(--space-2);
+  column-gap: var(--space-1);
 }
 
 /* Quiet status for projects with a live deployment: an accent dot and a short label,
-   pushed to the end of the meta line. Text only, so the card stays a single link. */
+   at the end of the meta line. Text only, so the card stays a single link.
+   The marker asks only for the width of its dot and grows into the rest of the line, so
+   a long period never pushes it onto a second line on a narrow card. When the label does
+   not fit it wraps onto a clipped second line: the dot stays, and screen readers still
+   read the label. */
 .card-live {
-  margin-left: auto;
+  flex: 1 0 0.5em;
+  align-self: flex-start;
+  height: 1lh;
+  overflow: hidden;
+  text-align: end;
   text-transform: uppercase;
-  white-space: nowrap;
 }
 
 .card-live::before {
@@ -73,10 +81,14 @@
   display: inline-block;
   width: 0.5em;
   height: 0.5em;
-  margin-right: 0.45em;
   border-radius: 50%;
   background: var(--accent);
   vertical-align: 0.05em;
+}
+
+.card-live > span {
+  margin-left: 0.45em;
+  white-space: nowrap;
 }
 
 .card-name {
