@@ -21,7 +21,7 @@
     .flash { padding: .6rem .8rem; border: 1px solid var(--rule); margin: 1rem 0; }
     .flash.ok { border-color: var(--ok); }
     .flash.error { border-color: var(--accent); color: var(--accent); }
-    input[type=text], input[type=email], input[type=password], input[type=number], textarea {
+    input[type=text], input[type=email], input[type=password], input[type=number], input[type=url], textarea {
       width: 100%; padding: .45rem .55rem; border: 1px solid var(--rule); background: transparent; color: inherit; font: inherit;
     }
     textarea { min-height: 5rem; }

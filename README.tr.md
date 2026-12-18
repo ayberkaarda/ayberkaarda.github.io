@@ -33,7 +33,7 @@ Herkese açık site ekran görüntüleri, 16 Ekim 2026 tarihinde güncel üretim
 
 ![CVera detay bölümleri; öne çıkanlar, genel bakış ve CV analizi özellikleri](docs/screenshots/project-sections.png)
 
-Portfolyoda şu anda 15 proje listelenir. CVera, MERIDIAN ve LearnToPoker için sitenin dört dilinde öne çıkanlar ve sekizer ayrıntılı bölüm bulunur; özellikler, mimari, etkileşim, erişilebilirlik ve sınırlar açıklanır. LearnToPoker sayfasında büyük kumar uyarısı korunur ve uygulamanın gerçek para içermeyen sanal fişlerle çalıştığı belirtilir. StokTakip için dört dilde öne çıkanlar ve sekiz ayrıntılı bölüm bulunur; genel bakış, stok ve sipariş, raporlar, roller ve güvenlik, denetim kaydı, mimari, testler ve sınırlar açıklanır. MediMind AI görseli yenilenen koyu tema ana ekranını gösterir.
+Portfolyoda şu anda 28 proje listelenir. Aralık 2026 güncellemesiyle Flowyard, Chokepoint, Rankwise, Orrery, Tickforge, Keystone ERP (masaüstü istemcisiyle), Verdict, Stratum, Lattice, Pulseboard, Vitadelta, The Answer Workshop ve Mobiles 5-in-One eklendi; mevcut kayıtlar güncel depolarına göre yenilendi. Herkese açık bir yayını olan projelerde "Canlı demo" bağlantısı, Flowyard, Chokepoint, Rankwise ve Verdict sayfalarında ise hareketli bir demo kaydı gösterilir.
 
 ### Yerel yönetim paneli
 
@@ -115,7 +115,7 @@ npm ci
 npm start          # http://localhost:4200
 ```
 
-`frontend/assets-src/projects/` altındaki özgün görseller değişirse WebP dosyalarını `frontend/` içinde `node scripts/optimize-images.mjs` ile yeniden üretin.
+`frontend/assets-src/projects/` altındaki özgün görseller değişirse WebP dosyalarını `frontend/` içinde `node scripts/optimize-images.mjs` ile yeniden üretin. Hareketli demo kayıtları `frontend/assets-src/projects/demos/` altına kebab-case `.gif` ya da hareketli `.webp` olarak konur. Aynı betik her birini `public/projects/demos/` altında hareketli bir WebP'ye (en fazla 1280 px genişlik) ve durağan bir `-poster.webp` görseline çevirir, çıktısı kaynaktan yeni olan kayıtları ise `--force` verilmedikçe atlar. Panel ve başlangıç verisi `demo` alanında yalnızca dosya adını (örneğin `tour.gif`) kullanır. Yayımlanan `frontend/public/data/projects.json` dosyasında `demo` değeri `/projects/demos/tour.gif` biçimindedir. `demoUrl` alanında HTTPS adresi bulunan projelerde "Canlı demo" bağlantısı gösterilir. Başlangıç verisini mevcut yerel veritabanına aktarmak ve eşleşen projelerin üzerine yazmak için `backend/` içinde `php artisan portfolio:import-seed` çalıştırın.
 
 ### Yönetim paneli
 

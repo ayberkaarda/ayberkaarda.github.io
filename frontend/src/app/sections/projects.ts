@@ -70,6 +70,8 @@ const FAN = 5;
               · {{ pr.year }}
             }@if (pr.wip) {
               · {{ t().inProgress }}
+            }@if (pr.demoUrl) {
+              <span class="card-live">{{ t().project.live }}</span>
             }</span
           >
           @let text = textOf(pr, lang());

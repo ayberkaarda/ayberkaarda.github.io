@@ -54,7 +54,29 @@
 }
 
 .card-meta {
-  display: block;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: var(--space-2);
+}
+
+/* Quiet status for projects with a live deployment: an accent dot and a short label,
+   pushed to the end of the meta line. Text only, so the card stays a single link. */
+.card-live {
+  margin-left: auto;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.card-live::before {
+  content: '';
+  display: inline-block;
+  width: 0.5em;
+  height: 0.5em;
+  margin-right: 0.45em;
+  border-radius: 50%;
+  background: var(--accent);
+  vertical-align: 0.05em;
 }
 
 .card-name {

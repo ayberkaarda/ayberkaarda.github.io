@@ -6,6 +6,7 @@ import {
   effect,
   inject,
   input,
+  linkedSignal,
   viewChild,
 } from '@angular/core';
 import { Meta } from '@angular/platform-browser';
@@ -16,6 +17,7 @@ import { person, profile } from '../profile';
 import { ProjectsService, type Project } from '../projects.service';
 import { RETURN_SLUG_KEY, textOf } from '../project-text';
 import { SeoService } from '../seo.service';
+import { MotionPrefService } from '../motion-pref';
 
 /** Page-local strings that have no shared i18n key. */
 const local: Record<Lang, { year: string; loading: string; loadError: string; notFound: string }> = {
@@ -86,6 +88,14 @@ const local: Record<Lang, { year: string; loading: string; loadError: string; no
           </p>
           <h1 #heading tabindex="-1" class="pp-title">{{ text().name }}</h1>
           <p class="pp-lead">{{ text().summary }}</p>
+          @if (pr.demoUrl) {
+            <p class="pp-actions">
+              <a class="btn btn--primary" [href]="pr.demoUrl" target="_blank" rel="noopener">
+                {{ t().project.liveDemo }} <span aria-hidden="true">↗</span>
+              </a>
+              <span class="pp-host mono">{{ host(pr.demoUrl) }}</span>
+            </p>
+          }
         </header>
 
         @if (pr.slug === 'learntopoker') {
@@ -113,6 +123,41 @@ const local: Record<Lang, { year: string; loading: string; loadError: string; no
           </figure>
         }
 
+        @if (pr.demo; as recording) {
+          @for (slug of [pr.slug]; track slug) {
+            <figure class="pp-shot pp-demo" [class.pp-demo--paused]="!playing()">
+              <!-- Pointer shortcut only; the caption button is the accessible control. -->
+              <div class="pp-demo__frame" (click)="playing.set(!playing())">
+                <img
+                  [src]="playing() ? demoAnim(recording) : demoPoster(recording)"
+                  [alt]="text().name + ' — ' + t().project.demo"
+                  width="1280"
+                  height="800"
+                  loading="lazy"
+                  decoding="async"
+                />
+                @if (!playing()) {
+                  <span class="pp-demo__badge" aria-hidden="true">▶</span>
+                }
+              </div>
+              <figcaption>
+                <span class="label">{{ t().project.demo }}</span>
+                <button
+                  type="button"
+                  class="pp-demo__toggle mono"
+                  (click)="playing.set(!playing())"
+                >
+                  @if (playing()) {
+                    <span aria-hidden="true">■</span> {{ t().project.stopDemo }}
+                  } @else {
+                    <span aria-hidden="true">▶</span> {{ t().project.playDemo }}
+                  }
+                </button>
+              </figcaption>
+            </figure>
+          }
+        }
+
         <div class="pp-body">
           <aside class="pp-meta">
             <dl>
@@ -138,6 +183,13 @@ const local: Record<Lang, { year: string; loading: string; loadError: string; no
                 <dt class="label">{{ t().sections.links }}</dt>
                 <dd>
                   <ul role="list" class="pp-links">
+                    @if (pr.demoUrl) {
+                      <li>
+                        <a [href]="pr.demoUrl" rel="noopener" target="_blank">
+                          {{ t().project.liveDemo }} <span aria-hidden="true">↗</span>
+                        </a>
+                      </li>
+                    }
                     @if (pr.repoUrl) {
                       <li>
                         <a [href]="pr.repoUrl" rel="noopener" target="_blank">
@@ -278,6 +330,16 @@ export class ProjectPage {
 
   private readonly heading = viewChild<ElementRef<HTMLElement>>('heading');
 
+  private readonly motion = inject(MotionPrefService);
+  /**
+   * Whether the demo recording animates. It autoplays unless motion is reduced (site switch or
+   * system setting); then the still poster shows until the visitor plays it. Resets per project.
+   */
+  protected readonly playing = linkedSignal(() => {
+    this.slug();
+    return !this.motion.reduce();
+  });
+
   constructor() {
     const seo = inject(SeoService);
     const meta = inject(Meta);
@@ -329,6 +391,23 @@ export class ProjectPage {
   /** Screenshots are published as <name>.webp (1600 px) next to <name>-thumb.webp. */
   protected full(image: string): string {
     return image.replace(/\.[a-z]+$/i, '.webp');
+  }
+
+  /** Demos are published as <name>.webp (animated) and <name>-poster.webp (first frame). */
+  protected demoAnim(demo: string): string {
+    return demo.replace(/\.(gif|webp)$/i, '.webp');
+  }
+
+  protected demoPoster(demo: string): string {
+    return demo.replace(/\.(gif|webp)$/i, '-poster.webp');
+  }
+
+  protected host(url: string): string {
+    try {
+      return new URL(url).host;
+    } catch {
+      return url;
+    }
   }
 
   protected repoName(url: string): string {

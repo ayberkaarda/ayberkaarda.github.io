@@ -33,7 +33,7 @@ The public-site screenshots were captured from the current production build in E
 
 ![CVera detail sections with highlights, the overview and CV analysis features](docs/screenshots/project-sections.png)
 
-The portfolio currently lists 15 projects. CVera, MERIDIAN and LearnToPoker each have highlights and eight detailed sections in all four site languages, covering features, architecture, interaction, accessibility and limitations. LearnToPoker retains a prominent warning about gambling and explains that the application uses virtual chips without real-money play. StokTakip has highlights and eight detailed sections in all four languages, covering an overview, stock and orders, reports, roles and security, the audit log, architecture, tests and limitations. MediMind AI uses its updated dark-theme home screenshot.
+The portfolio currently lists 28 projects. The December 2026 update added Flowyard, Chokepoint, Rankwise, Orrery, Tickforge, Keystone ERP (with its desktop client), Verdict, Stratum, Lattice, Pulseboard, Vitadelta, The Answer Workshop and Mobiles 5-in-One, and refreshed the existing entries against their current repositories. Projects with a public deployment show a "Live demo" link, and Flowyard, Chokepoint, Rankwise and Verdict show an animated demo recording on their project pages.
 
 ### Local admin panel
 
@@ -115,7 +115,7 @@ npm ci
 npm start          # http://localhost:4200
 ```
 
-After changing the originals in `frontend/assets-src/projects/`, regenerate the WebP files with `node scripts/optimize-images.mjs` (run inside `frontend/`).
+After changing the originals in `frontend/assets-src/projects/`, regenerate the WebP files with `node scripts/optimize-images.mjs` (run inside `frontend/`). Animated demo recordings go in `frontend/assets-src/projects/demos/` as kebab-case `.gif` or animated `.webp` files. The same script turns each into an animated WebP (at most 1280 px wide) and a still `-poster.webp` under `public/projects/demos/`, and skips recordings whose output is newer unless run with `--force`. The panel and seed data take the bare file name in `demo` (for example, `tour.gif`). The published `frontend/public/data/projects.json` holds `/projects/demos/tour.gif` in `demo`. A project shows a "Live demo" link when its `demoUrl` holds an HTTPS address. From `backend/`, run `php artisan portfolio:import-seed` to apply the seed data to an existing local database and overwrite matching projects.
 
 ### Admin panel
 

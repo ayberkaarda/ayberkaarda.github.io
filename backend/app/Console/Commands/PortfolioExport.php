@@ -42,6 +42,9 @@ class PortfolioExport extends Command
                 'year' => $p->year,
                 'wip' => $p->wip,
                 'image' => $p->image ? '/projects/'.$p->image : null,
+                'demoUrl' => $p->demo_url ?: null,
+                // The site derives <name>.webp and <name>-poster.webp from this path.
+                'demo' => $p->demo ? '/projects/demos/'.$p->demo : null,
                 'stack' => $p->stack ?? [],
                 'repoUrl' => "https://github.com/$user/{$p->repo}",
                 'extraRepoUrls' => collect($p->extra_repos ?? [])
@@ -63,13 +66,34 @@ class PortfolioExport extends Command
                 ])->all(),
             ])->values()->all();
 
+        $root = (string) config('portfolio.repo_root');
         $path = (string) config('portfolio.export_path');
-        if (! ExportTarget::isWritableInside((string) config('portfolio.repo_root'), $path)) {
+        if (! ExportTarget::isWritableInside($root, $path)) {
             $this->error('Export path is a link or resolves outside the repository; export cancelled.');
             return self::FAILURE;
         }
+
+        $missingDemoAssets = false;
+        foreach ($projects as $project) {
+            if ($project['demo'] === null) {
+                continue;
+            }
+
+            $name = pathinfo($project['demo'], PATHINFO_FILENAME);
+            foreach (["$name.webp", "$name-poster.webp"] as $file) {
+                $asset = "frontend/public/projects/demos/$file";
+                if (! is_file($root.'/'.$asset)) {
+                    $this->error("{$project['slug']}: Demo dosyası eksik: $asset");
+                    $missingDemoAssets = true;
+                }
+            }
+        }
+        if ($missingDemoAssets) {
+            return self::FAILURE;
+        }
+
         File::ensureDirectoryExists(dirname($path));
-        if (! ExportTarget::isWritableInside((string) config('portfolio.repo_root'), $path)) {
+        if (! ExportTarget::isWritableInside($root, $path)) {
             $this->error('Export path is a link or resolves outside the repository; export cancelled.');
             return self::FAILURE;
         }
