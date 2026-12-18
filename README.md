@@ -25,7 +25,7 @@ The public-site screenshots were captured from a production build of the current
 
 | CVera | MERIDIAN |
 | --- | --- |
-| ![CVera project page with its updated screenshot and technology stack](docs/screenshots/project-detail.png) | ![MERIDIAN project page showing the orbital systems experience](docs/screenshots/project-meridian.png) |
+| ![CVera project page with its updated screenshot and technology stack](docs/screenshots/project-detail.png) | ![MERIDIAN project page opening on sunrise over Earth](docs/screenshots/project-meridian.png) |
 
 | LearnToPoker | MediMind AI |
 | --- | --- |
