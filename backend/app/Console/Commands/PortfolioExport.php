@@ -42,6 +42,9 @@ class PortfolioExport extends Command
                 'year' => $p->year,
                 'wip' => $p->wip,
                 'image' => $p->image ? '/projects/'.$p->image : null,
+                'demoUrl' => $p->demo_url ?: null,
+                // The site derives <name>.webp and <name>-poster.webp from this path.
+                'demo' => $p->demo ? '/projects/demos/'.$p->demo : null,
                 'stack' => $p->stack ?? [],
                 'repoUrl' => "https://github.com/$user/{$p->repo}",
                 'extraRepoUrls' => collect($p->extra_repos ?? [])

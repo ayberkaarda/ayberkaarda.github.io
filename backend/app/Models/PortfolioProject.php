@@ -8,7 +8,7 @@ class PortfolioProject extends Model
 {
     protected $fillable = [
         'slug', 'repo', 'extra_repos', 'visible', 'featured', 'sort',
-        'image', 'year', 'wip', 'stack', 'texts',
+        'image', 'demo_url', 'demo', 'year', 'wip', 'stack', 'texts',
     ];
 
     protected function casts(): array

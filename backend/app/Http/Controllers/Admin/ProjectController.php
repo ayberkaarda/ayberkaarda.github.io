@@ -21,6 +21,10 @@ class ProjectController extends Controller
 {
     private const EXPORT_FILE = 'frontend/public/data/projects.json';
 
+    private const DEMO_URL_PATTERN = '#\Ahttps://[A-Za-z0-9.-]+(?::[0-9]{1,5})?(?:[/?\#][^\s]*)?\z#';
+
+    private const DEMO_FILE_PATTERN = '/\A[a-z0-9]+(?:-[a-z0-9]+)*\.(?:gif|webp)\z/';
+
     public function index(GitHubRepos $github): View
     {
         $projects = PortfolioProject::orderBy('sort')->get();
@@ -93,6 +97,10 @@ class ProjectController extends Controller
             'sort' => ['required', 'integer', 'min:0'],
             'year' => ['nullable', 'integer', 'min:2000', 'max:2100'],
             'stack' => ['nullable', 'string', 'max:300'],
+            // Live deployment: https only, a plain host (no user info) and no whitespace.
+            'demo_url' => ['nullable', 'string', 'max:300', 'url:https', 'regex:'.self::DEMO_URL_PATTERN],
+            // Source recording in frontend/assets-src/projects/demos, e.g. "chokepoint.gif" or an animated "rankwise.webp".
+            'demo' => ['nullable', 'string', 'max:100', 'regex:'.self::DEMO_FILE_PATTERN],
             'texts' => ['required', 'array'],
         ];
         foreach (config('portfolio.languages') as $lang) {
@@ -119,6 +127,8 @@ class ProjectController extends Controller
             'wip' => $request->boolean('wip'),
             'sort' => $data['sort'],
             'year' => $data['year'] ?? null,
+            'demo_url' => $data['demo_url'] ?? null,
+            'demo' => $data['demo'] ?? null,
             'stack' => collect(explode(',', (string) ($data['stack'] ?? '')))
                 ->map(fn ($item) => trim($item))->filter()->values()->all(),
             'texts' => $texts,

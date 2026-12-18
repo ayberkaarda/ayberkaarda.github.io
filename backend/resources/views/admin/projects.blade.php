@@ -64,6 +64,19 @@
           <div><label>Teknolojiler (virgülle)</label><input type="text" name="stack" value="{{ implode(', ', $p->stack ?? []) }}"></div>
         </div>
 
+        <div class="grid">
+          <div>
+            <label>Canlı demo adresi (isteğe bağlı, yalnızca https)</label>
+            <input type="url" name="demo_url" maxlength="300" placeholder="https://proje.vercel.app"
+              value="{{ old('demo_url', $p->demo_url) }}">
+          </div>
+          <div>
+            <label>Demo kaydı (isteğe bağlı, assets-src/projects/demos içindeki .gif ya da animasyonlu .webp)</label>
+            <input type="text" name="demo" maxlength="100" pattern="[a-z0-9]+(-[a-z0-9]+)*\.(gif|webp)" placeholder="proje.gif"
+              value="{{ old('demo', $p->demo) }}">
+          </div>
+        </div>
+
         <details>
           <summary>Metinler (TR / EN / FR / DE)</summary>
           @foreach ($languages as $lang)

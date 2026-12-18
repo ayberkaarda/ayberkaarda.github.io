@@ -22,6 +22,8 @@ class PortfolioProjectSeeder extends Seeder
                     'featured' => $item['featured'],
                     'sort' => $item['sort'],
                     'image' => $item['image'],
+                    'demo_url' => $item['demoUrl'] ?? null,
+                    'demo' => $item['demo'] ?? null,
                     'year' => $item['year'],
                     'wip' => $item['wip'],
                     'stack' => $item['stack'],
