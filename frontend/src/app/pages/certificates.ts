@@ -61,6 +61,14 @@ import { SeoService } from '../seo.service';
                         <time [attr.datetime]="iso(c.issued)">{{ month(c.issued) }}</time>
                       </dd>
                     </div>
+                    @if (c.expires) {
+                      <div>
+                        <dt class="label">{{ ct().expires }}</dt>
+                        <dd class="mono">
+                          <time [attr.datetime]="iso(c.expires)">{{ month(c.expires) }}</time>
+                        </dd>
+                      </div>
+                    }
                     @if (c.credentialId) {
                       <div>
                         <dt class="label">{{ ct().credential }}</dt>
