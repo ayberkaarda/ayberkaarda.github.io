@@ -115,7 +115,7 @@ npm ci
 npm start          # http://localhost:4200
 ```
 
-`frontend/assets-src/projects/` altındaki özgün görseller değişirse WebP dosyalarını `frontend/` içinde `node scripts/optimize-images.mjs` ile yeniden üretin. Hareketli demo kayıtları `frontend/assets-src/projects/demos/` altına kebab-case `.gif` ya da hareketli `.webp` olarak konur; aynı betik her birini `public/projects/demos/` altında hareketli bir WebP'ye (en fazla 1280 px genişlik) ve durağan bir `-poster.webp` görseline çevirir, çıktısı kaynaktan yeni olan kayıtları ise `--force` verilmedikçe atlar. Bir projenin `demo` alanında dosya adı varsa kaydı, `demoUrl` alanında https adresi varsa "Canlı demo" bağlantısı gösterilir.
+`frontend/assets-src/projects/` altındaki özgün görseller değişirse WebP dosyalarını `frontend/` içinde `node scripts/optimize-images.mjs` ile yeniden üretin. Hareketli demo kayıtları `frontend/assets-src/projects/demos/` altına kebab-case `.gif` ya da hareketli `.webp` olarak konur. Aynı betik her birini `public/projects/demos/` altında hareketli bir WebP'ye (en fazla 1280 px genişlik) ve durağan bir `-poster.webp` görseline çevirir, çıktısı kaynaktan yeni olan kayıtları ise `--force` verilmedikçe atlar. Panel ve başlangıç verisi `demo` alanında yalnızca dosya adını (örneğin `tour.gif`) kullanır. Yayımlanan `frontend/public/data/projects.json` dosyasında `demo` değeri `/projects/demos/tour.gif` biçimindedir. `demoUrl` alanında HTTPS adresi bulunan projelerde "Canlı demo" bağlantısı gösterilir. Başlangıç verisini mevcut yerel veritabanına aktarmak ve eşleşen projelerin üzerine yazmak için `backend/` içinde `php artisan portfolio:import-seed` çalıştırın.
 
 ### Yönetim paneli
 
