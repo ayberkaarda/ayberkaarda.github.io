@@ -40,7 +40,7 @@ interface Profile {
 export const profile: Record<Lang, Profile> = {
   en: {
     title: 'Junior Full-Stack Developer',
-    tagline: 'I build full-stack web applications with Java Spring Boot, Laravel, React and Angular.',
+    tagline: 'I build web, desktop and backend systems with Java, .NET, Laravel and TypeScript.',
     intro:
       'Junior full-stack developer with a background in the Java ecosystem and modern web technologies. I have worked on SEO, REST API development and AI-integrated projects, and I like documenting architectural decisions and covering module boundaries with tests.',
     location: 'Istanbul, Türkiye',
@@ -80,14 +80,16 @@ export const profile: Record<Lang, Profile> = {
       },
     ],
     skills: [
-      { group: 'Backend', items: ['Java', 'Spring Boot', 'Python', 'FastAPI', 'Laravel', 'Redis', 'C#', 'PostgreSQL', 'MySQL'] },
-      { group: 'Frontend', items: ['React', 'Angular', 'JavaScript', 'TypeScript', 'HTML/CSS', 'Tauri (Rust)'] },
-      { group: 'Tools & other', items: ['Docker', 'Git', 'REST API', 'SEO', 'Scikit-Learn'] },
+      { group: 'Backend', items: ['Java', 'Spring Boot', 'C#', '.NET', 'EF Core', 'Python', 'FastAPI', 'Laravel', 'Go', 'Rust'] },
+      { group: 'Frontend', items: ['TypeScript', 'React', 'Angular', 'Next.js', 'Three.js', 'HTML/CSS'] },
+      { group: 'Data', items: ['PostgreSQL', 'SQL Server', 'Redis', 'SQLite', 'MySQL'] },
+      { group: 'Desktop', items: ['WinForms', 'Tauri'] },
+      { group: 'Tools & other', items: ['Docker', 'Git', 'GitHub Actions', 'REST API', 'OpenTelemetry', 'xUnit', 'Playwright', 'scikit-learn', 'SEO'] },
     ],
   },
   tr: {
     title: 'Junior Full-Stack Developer',
-    tagline: 'Java Spring Boot, Laravel, React ve Angular ile full-stack web uygulamaları geliştiriyorum.',
+    tagline: 'Java, .NET, Laravel ve TypeScript ile web, masaüstü ve backend sistemleri geliştiriyorum.',
     intro:
       'Java ekosistemi ve modern web teknolojilerinde deneyim sahibi junior full-stack geliştirici. SEO, REST API geliştirme ve yapay zekâ entegrasyonlu projelerde çalıştım; mimari kararları belgelemeyi ve modül sınırlarını testlerle korumayı önemsiyorum.',
     location: 'İstanbul, Türkiye',
@@ -127,15 +129,17 @@ export const profile: Record<Lang, Profile> = {
       },
     ],
     skills: [
-      { group: 'Backend', items: ['Java', 'Spring Boot', 'Python', 'FastAPI', 'Laravel', 'Redis', 'C#', 'PostgreSQL', 'MySQL'] },
-      { group: 'Frontend', items: ['React', 'Angular', 'JavaScript', 'TypeScript', 'HTML/CSS', 'Tauri (Rust)'] },
-      { group: 'Araçlar & diğer', items: ['Docker', 'Git', 'REST API', 'SEO', 'Scikit-Learn'] },
+      { group: 'Backend', items: ['Java', 'Spring Boot', 'C#', '.NET', 'EF Core', 'Python', 'FastAPI', 'Laravel', 'Go', 'Rust'] },
+      { group: 'Frontend', items: ['TypeScript', 'React', 'Angular', 'Next.js', 'Three.js', 'HTML/CSS'] },
+      { group: 'Veri', items: ['PostgreSQL', 'SQL Server', 'Redis', 'SQLite', 'MySQL'] },
+      { group: 'Masaüstü', items: ['WinForms', 'Tauri'] },
+      { group: 'Araçlar & diğer', items: ['Docker', 'Git', 'GitHub Actions', 'REST API', 'OpenTelemetry', 'xUnit', 'Playwright', 'scikit-learn', 'SEO'] },
     ],
   },
   fr: {
     title: 'Développeur full-stack junior',
     tagline:
-      'Je développe des applications web full-stack avec Java Spring Boot, Laravel, React et Angular.',
+      'Je développe des systèmes web, desktop et backend avec Java, .NET, Laravel et TypeScript.',
     intro:
       'Développeur full-stack junior, à l’aise avec l’écosystème Java et les technologies web modernes. J’ai travaillé sur le SEO, le développement d’API REST et des projets intégrant l’IA, et je tiens à documenter les décisions d’architecture et à sécuriser les interfaces entre modules par des tests.',
     location: 'Istanbul, Turquie',
@@ -175,15 +179,17 @@ export const profile: Record<Lang, Profile> = {
       },
     ],
     skills: [
-      { group: 'Backend', items: ['Java', 'Spring Boot', 'Python', 'FastAPI', 'Laravel', 'Redis', 'C#', 'PostgreSQL', 'MySQL'] },
-      { group: 'Frontend', items: ['React', 'Angular', 'JavaScript', 'TypeScript', 'HTML/CSS', 'Tauri (Rust)'] },
-      { group: 'Outils et divers', items: ['Docker', 'Git', 'REST API', 'SEO', 'Scikit-Learn'] },
+      { group: 'Backend', items: ['Java', 'Spring Boot', 'C#', '.NET', 'EF Core', 'Python', 'FastAPI', 'Laravel', 'Go', 'Rust'] },
+      { group: 'Frontend', items: ['TypeScript', 'React', 'Angular', 'Next.js', 'Three.js', 'HTML/CSS'] },
+      { group: 'Données', items: ['PostgreSQL', 'SQL Server', 'Redis', 'SQLite', 'MySQL'] },
+      { group: 'Applications de bureau', items: ['WinForms', 'Tauri'] },
+      { group: 'Outils et divers', items: ['Docker', 'Git', 'GitHub Actions', 'REST API', 'OpenTelemetry', 'xUnit', 'Playwright', 'scikit-learn', 'SEO'] },
     ],
   },
   de: {
     title: 'Junior Full-Stack-Entwickler',
     tagline:
-      'Ich entwickle Full-Stack-Webanwendungen mit Java Spring Boot, Laravel, React und Angular.',
+      'Ich entwickle Web-, Desktop- und Backend-Systeme mit Java, .NET, Laravel und TypeScript.',
     intro:
       'Junior Full-Stack-Entwickler mit Erfahrung im Java-Ökosystem und in modernen Webtechnologien. Ich habe an SEO, REST-API-Entwicklung und KI-integrierten Projekten gearbeitet und lege Wert darauf, Architekturentscheidungen zu dokumentieren und Modulgrenzen durch Tests abzusichern.',
     location: 'Istanbul, Türkei',
@@ -223,9 +229,11 @@ export const profile: Record<Lang, Profile> = {
       },
     ],
     skills: [
-      { group: 'Backend', items: ['Java', 'Spring Boot', 'Python', 'FastAPI', 'Laravel', 'Redis', 'C#', 'PostgreSQL', 'MySQL'] },
-      { group: 'Frontend', items: ['React', 'Angular', 'JavaScript', 'TypeScript', 'HTML/CSS', 'Tauri (Rust)'] },
-      { group: 'Werkzeuge & Sonstiges', items: ['Docker', 'Git', 'REST API', 'SEO', 'Scikit-Learn'] },
+      { group: 'Backend', items: ['Java', 'Spring Boot', 'C#', '.NET', 'EF Core', 'Python', 'FastAPI', 'Laravel', 'Go', 'Rust'] },
+      { group: 'Frontend', items: ['TypeScript', 'React', 'Angular', 'Next.js', 'Three.js', 'HTML/CSS'] },
+      { group: 'Daten', items: ['PostgreSQL', 'SQL Server', 'Redis', 'SQLite', 'MySQL'] },
+      { group: 'Desktop', items: ['WinForms', 'Tauri'] },
+      { group: 'Werkzeuge & Sonstiges', items: ['Docker', 'Git', 'GitHub Actions', 'REST API', 'OpenTelemetry', 'xUnit', 'Playwright', 'scikit-learn', 'SEO'] },
     ],
   },
 };

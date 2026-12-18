@@ -10,7 +10,7 @@ import { Reveal } from '../reveal';
   template: `
     <section id="skills" class="section" aria-labelledby="h-skills">
       <div class="container">
-        <h2 id="h-skills" class="section-num" reveal revealKind="heading">03 — {{ t().nav.skills }}</h2>
+        <h2 id="h-skills" class="section-num" reveal revealKind="heading">04 — {{ t().nav.skills }}</h2>
         <div class="skills-columns">
           @for (group of groups(); track group.group) {
             <div class="skills-group" reveal>
