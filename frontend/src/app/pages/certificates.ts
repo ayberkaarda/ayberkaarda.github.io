@@ -1,7 +1,7 @@
 import { Component, ElementRef, afterNextRender, computed, effect, inject, input, viewChild } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { SiteHeader } from '../header';
-import { CERT_TEXT, byIssuer, certificates } from '../certificates';
+import { BADGE_SIZE, CERT_TEXT, badgeSrc, badgeSrcset, byIssuer, certificates } from '../certificates';
 import { formatMonth, type Lang } from '../i18n';
 import { person } from '../profile';
 import { SeoService } from '../seo.service';
@@ -34,6 +34,24 @@ import { SeoService } from '../seo.service';
           <ul class="cert-list" role="list">
             @for (c of g.items; track c.id) {
               <li class="cert">
+                @if (c.badge; as badge) {
+                  <img
+                    class="cert-badge cert__badge"
+                    [src]="badgeSrc(badge)"
+                    [attr.srcset]="badgeSrcset(badge)"
+                    sizes="(max-width: 639.98px) 7.5rem, 11rem"
+                    [width]="badgeSize.width"
+                    [height]="badgeSize.height"
+                    loading="lazy"
+                    decoding="async"
+                    [alt]="ct().badgeAlt(c.title, c.issuer)"
+                  />
+                } @else {
+                  <!-- No badge image from the issuer: a plain frame keeps the rows aligned. -->
+                  <div class="cert-badge cert-badge--none cert__badge" aria-hidden="true">
+                    <span class="mono" lang="en">{{ c.issuer }}</span>
+                  </div>
+                }
                 <div class="cert__main">
                   <h3 class="cert__title">{{ c.title }}</h3>
                   <dl class="cert__facts">
@@ -86,6 +104,9 @@ export class CertificatesPage {
   protected readonly ct = computed(() => CERT_TEXT[this.lang()]);
   protected readonly groups = byIssuer(certificates);
   protected readonly total = certificates.length;
+  protected readonly badgeSrc = badgeSrc;
+  protected readonly badgeSrcset = badgeSrcset;
+  protected readonly badgeSize = BADGE_SIZE;
 
   private readonly heading = viewChild.required<ElementRef<HTMLElement>>('heading');
 

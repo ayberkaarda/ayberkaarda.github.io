@@ -1,5 +1,32 @@
 /* Certificates: the home section highlights and the certificates page. */
 
+/* ---------- Badge ---------- */
+/* One frame for every badge: the issuer's card ratio (1650 x 1125), so rows and cards line up
+   whatever the source, and the space is reserved before the lazy image arrives. */
+.cert-badge {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1650 / 1125;
+  object-fit: cover;
+  border-radius: var(--r-img);
+  background: var(--surface);
+  /* A hairline edge so light badges do not dissolve into the paper theme. */
+  outline: 1px solid color-mix(in srgb, var(--fg) 10%, transparent);
+  outline-offset: -1px;
+}
+
+/* No issuer image: a quiet solid tile with the issuer's name, not a dashed "missing" box. */
+.cert-badge--none {
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  outline: 0;
+  color: var(--fg-2);
+  font-size: var(--step-label);
+  letter-spacing: var(--track-label);
+}
+
 /* ---------- Home section ---------- */
 app-certificates {
   display: block;
@@ -28,6 +55,10 @@ app-certificates {
   min-width: 0;
   padding-top: var(--space-2);
   border-top: 1px solid var(--line);
+}
+
+.cert-highlight__badge {
+  margin-bottom: var(--space-1);
 }
 
 .cert-highlight__title {
@@ -93,15 +124,19 @@ app-certificates {
   color: var(--fg-2);
 }
 
-/* One row per certificate: details on the left, the verify link on the right,
+/* One row per certificate: the badge, the details, and the verify link on the right,
    on the baseline of the title. */
 .cert {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-columns: 11rem minmax(0, 1fr) auto;
   align-items: baseline;
-  gap: var(--space-2) var(--space-4);
+  gap: var(--space-2) var(--space-3);
   padding-block: var(--space-3);
   border-top: 1px solid var(--line);
+}
+
+.cert__badge {
+  align-self: start;
 }
 
 .cert__main {
@@ -204,13 +239,26 @@ app-certificates {
     gap: var(--space-3);
   }
 
+  /* Phones: a small badge beside the text instead of a full-width one above it. */
+  .cert-highlight {
+    grid-template-columns: 7.5rem minmax(0, 1fr);
+    gap: var(--space-1) var(--space-2);
+    padding-top: var(--space-2);
+  }
+
+  .cert-highlight__badge {
+    grid-row: span 2;
+    margin-bottom: 0;
+  }
+
   /* The verify link moves under the details on phones. */
   .cert {
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--space-1);
+    grid-template-columns: 7.5rem minmax(0, 1fr);
+    gap: var(--space-1) var(--space-2);
   }
 
   .cert__verify {
+    grid-column: 2;
     justify-self: start;
   }
 }

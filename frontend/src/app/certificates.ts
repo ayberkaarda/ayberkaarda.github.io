@@ -23,6 +23,12 @@ export interface Certificate {
   /** Public verification page; null when the issuer offers none. */
   url: string | null;
   skills: string[];
+  /**
+   * Badge as the issuer renders it on its verification page: the base path of the images in
+   * public/ (`<badge>-320.webp` and `<badge>-640.webp`, made by scripts/optimize-images.mjs).
+   * Null when the issuer publishes no badge image.
+   */
+  badge: string | null;
   /** Short description for certificates without a verification page. */
   note?: Record<Lang, string>;
 }
@@ -35,6 +41,7 @@ const academy = (id: CertificateId, title: string, month: number, credentialId: 
   credentialId,
   url: `https://academy.claude.com/verify/${credentialId}`,
   skills,
+  badge: `/certificates/${id}`,
 });
 
 /** In the order they were listed; `certificates` below sorts them newest first. */
@@ -64,6 +71,7 @@ const LIST: Certificate[] = [
     credentialId: 'ayberkaarda-rwd',
     url: 'https://www.freecodecamp.org/certification/ayberkaarda/responsive-web-design',
     skills: ['HTML', 'HTML5', 'CSS'],
+    badge: '/certificates/responsive-web-design',
   },
   academy('introduction-to-evals', 'Claude Academy: Introduction to evals', 11, 'a500f06f90ced60e13a6d6367729a555'),
   academy('tool-use-messages-api', 'Claude Academy: Tool use with the Messages API', 11, '2f60f0d18272733f1247adf1cf5f2ede'),
@@ -76,6 +84,7 @@ const LIST: Certificate[] = [
     credentialId: null,
     url: null,
     skills: ['Java'],
+    badge: null,
     note: {
       en: 'Foundational Java: writing and running programs, text and numbers, classes and objects. Learning path and assessment completed.',
       tr: 'Temel Java: program yazma ve çalıştırma, metin ve sayılar, sınıflar ve nesneler. Öğrenme yolu ve değerlendirme tamamlandı.',
@@ -89,6 +98,20 @@ const monthKey = (c: Certificate) => c.issued[0] * 12 + c.issued[1];
 
 /** Newest first; certificates from the same month keep their listed order. */
 export const certificates: readonly Certificate[] = [...LIST].sort((a, b) => monthKey(b) - monthKey(a));
+
+/** Badge widths written by scripts/optimize-images.mjs; every badge has both. */
+export const BADGE_WIDTHS = [320, 640] as const;
+
+/** Intrinsic size of the badge images (the issuer's 1650 x 1125 card), reserved before they load. */
+export const BADGE_SIZE = { width: 640, height: 436 } as const;
+
+export function badgeSrc(badge: string): string {
+  return `${badge}-${BADGE_WIDTHS[BADGE_WIDTHS.length - 1]}.webp`;
+}
+
+export function badgeSrcset(badge: string): string {
+  return BADGE_WIDTHS.map((w) => `${badge}-${w}.webp ${w}w`).join(', ');
+}
 
 /** Shown on the home page, in this order. */
 export const HIGHLIGHT_IDS: readonly CertificateId[] = [
@@ -124,6 +147,8 @@ export const CERT_TEXT: Record<
     all: (n: number) => string;
     home: string;
     count: (n: number) => string;
+    /** Alt text of a badge image. */
+    badgeAlt: (title: string, issuer: string) => string;
   }
 > = {
   en: {
@@ -137,6 +162,7 @@ export const CERT_TEXT: Record<
     all: (n) => `All certificates (${n})`,
     home: 'Home',
     count: (n) => (n === 1 ? '1 certificate' : `${n} certificates`),
+    badgeAlt: (title, issuer) => `${title} certificate badge, issued by ${issuer}`,
   },
   tr: {
     title: 'Sertifikalar',
@@ -149,6 +175,7 @@ export const CERT_TEXT: Record<
     all: (n) => `Tüm sertifikalar (${n})`,
     home: 'Ana sayfa',
     count: (n) => `${n} sertifika`,
+    badgeAlt: (title, issuer) => `${issuer} tarafından verilen ${title} sertifika rozeti`,
   },
   fr: {
     title: 'Certifications',
@@ -161,6 +188,7 @@ export const CERT_TEXT: Record<
     all: (n) => `Toutes les certifications (${n})`,
     home: 'Accueil',
     count: (n) => (n === 1 ? '1 certification' : `${n} certifications`),
+    badgeAlt: (title, issuer) => `Badge de la certification ${title}, délivrée par ${issuer}`,
   },
   de: {
     title: 'Zertifikate',
@@ -173,5 +201,6 @@ export const CERT_TEXT: Record<
     all: (n) => `Alle Zertifikate (${n})`,
     home: 'Startseite',
     count: (n) => (n === 1 ? '1 Zertifikat' : `${n} Zertifikate`),
+    badgeAlt: (title, issuer) => `Abzeichen des Zertifikats „${title}“, ausgestellt von ${issuer}`,
   },
 };
