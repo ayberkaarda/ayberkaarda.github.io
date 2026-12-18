@@ -1,6 +1,6 @@
 import { Component, computed, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { CERT_TEXT, certificates, highlights } from '../certificates';
+import { BADGE_SIZE, CERT_TEXT, badgeSrc, badgeSrcset, certificates, highlights } from '../certificates';
 import { formatMonth, ui, type Lang } from '../i18n';
 import { Reveal } from '../reveal';
 
@@ -17,6 +17,24 @@ import { Reveal } from '../reveal';
         <ul class="cert-highlights" role="list">
           @for (c of items; track c.id) {
             <li class="cert-highlight" reveal>
+              @if (c.badge; as badge) {
+                <img
+                  class="cert-badge cert-highlight__badge"
+                  [src]="badgeSrc(badge)"
+                  [attr.srcset]="badgeSrcset(badge)"
+                  sizes="(max-width: 639.98px) 7.5rem, (max-width: 959.98px) 45vw, 18rem"
+                  [width]="badgeSize.width"
+                  [height]="badgeSize.height"
+                  loading="lazy"
+                  decoding="async"
+                  [alt]="ct().badgeAlt(c.title, c.issuer)"
+                />
+              } @else {
+                <!-- No badge image from the issuer: a plain frame keeps the cards aligned. -->
+                <div class="cert-badge cert-badge--none cert-highlight__badge" aria-hidden="true">
+                  <span class="mono" lang="en">{{ c.issuer }}</span>
+                </div>
+              }
               <p class="mono cert-highlight__meta">
                 {{ c.issuer }} · <time [attr.datetime]="iso(c.issued)">{{ month(c.issued) }}</time>
               </p>
@@ -37,6 +55,9 @@ export class CertificatesSection {
   protected readonly ct = computed(() => CERT_TEXT[this.lang()]);
   protected readonly items = highlights;
   protected readonly total = certificates.length;
+  protected readonly badgeSrc = badgeSrc;
+  protected readonly badgeSrcset = badgeSrcset;
+  protected readonly badgeSize = BADGE_SIZE;
 
   protected month([year, month]: [number, number]): string {
     return formatMonth(year, month, this.lang());
