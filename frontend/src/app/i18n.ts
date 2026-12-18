@@ -58,7 +58,7 @@ export interface UiStrings {
     /** Caption of the animated demo recording. */
     demo: string;
     playDemo: string;
-    pauseDemo: string;
+    stopDemo: string;
   };
 }
 
@@ -108,7 +108,7 @@ export const ui: Record<Lang, UiStrings> = {
       live: 'Live',
       demo: 'Demo',
       playDemo: 'Play demo',
-      pauseDemo: 'Pause demo',
+      stopDemo: 'Stop demo',
     },
   },
   tr: {
@@ -157,7 +157,7 @@ export const ui: Record<Lang, UiStrings> = {
       live: 'Canlı',
       demo: 'Demo',
       playDemo: 'Demoyu oynat',
-      pauseDemo: 'Demoyu duraklat',
+      stopDemo: 'Demoyu durdur',
     },
   },
   fr: {
@@ -206,7 +206,7 @@ export const ui: Record<Lang, UiStrings> = {
       live: 'En ligne',
       demo: 'Démo',
       playDemo: 'Lire la démo',
-      pauseDemo: 'Mettre la démo en pause',
+      stopDemo: 'Arrêter la démo',
     },
   },
   de: {
@@ -255,7 +255,7 @@ export const ui: Record<Lang, UiStrings> = {
       live: 'Live',
       demo: 'Demo',
       playDemo: 'Demo abspielen',
-      pauseDemo: 'Demo pausieren',
+      stopDemo: 'Demo stoppen',
     },
   },
 };

@@ -123,38 +123,39 @@ const local: Record<Lang, { year: string; loading: string; loadError: string; no
           </figure>
         }
 
-        @if (pr.demo) {
-          <figure class="pp-shot pp-demo" [class.pp-demo--paused]="!playing()">
-            <!-- Pointer shortcut only; the caption button is the accessible control. -->
-            <div class="pp-demo__frame" (click)="playing.set(!playing())">
-              <img
-                [src]="playing() ? demoAnim(pr.demo) : demoPoster(pr.demo)"
-                [alt]="text().name + ' — ' + t().project.demo"
-                width="1280"
-                height="800"
-                loading="lazy"
-                decoding="async"
-              />
-              @if (!playing()) {
-                <span class="pp-demo__badge" aria-hidden="true">▶</span>
-              }
-            </div>
-            <figcaption>
-              <span class="label">{{ t().project.demo }}</span>
-              <button
-                type="button"
-                class="pp-demo__toggle mono"
-                [attr.aria-pressed]="playing()"
-                (click)="playing.set(!playing())"
-              >
-                @if (playing()) {
-                  <span aria-hidden="true">❚❚</span> {{ t().project.pauseDemo }}
-                } @else {
-                  <span aria-hidden="true">▶</span> {{ t().project.playDemo }}
+        @if (pr.demo; as recording) {
+          @for (slug of [pr.slug]; track slug) {
+            <figure class="pp-shot pp-demo" [class.pp-demo--paused]="!playing()">
+              <!-- Pointer shortcut only; the caption button is the accessible control. -->
+              <div class="pp-demo__frame" (click)="playing.set(!playing())">
+                <img
+                  [src]="playing() ? demoAnim(recording) : demoPoster(recording)"
+                  [alt]="text().name + ' — ' + t().project.demo"
+                  width="1280"
+                  height="800"
+                  loading="lazy"
+                  decoding="async"
+                />
+                @if (!playing()) {
+                  <span class="pp-demo__badge" aria-hidden="true">▶</span>
                 }
-              </button>
-            </figcaption>
-          </figure>
+              </div>
+              <figcaption>
+                <span class="label">{{ t().project.demo }}</span>
+                <button
+                  type="button"
+                  class="pp-demo__toggle mono"
+                  (click)="playing.set(!playing())"
+                >
+                  @if (playing()) {
+                    <span aria-hidden="true">■</span> {{ t().project.stopDemo }}
+                  } @else {
+                    <span aria-hidden="true">▶</span> {{ t().project.playDemo }}
+                  }
+                </button>
+              </figcaption>
+            </figure>
+          }
         }
 
         <div class="pp-body">
