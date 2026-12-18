@@ -3,8 +3,9 @@ import { NgTemplateOutlet } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { ui, type Lang } from '../i18n';
 import { Reveal } from '../reveal';
-import { ProjectsService } from '../projects.service';
+import { ProjectsService, type Project } from '../projects.service';
 import { RETURN_SLUG_KEY, textOf } from '../project-text';
+import { periodOf } from '../project-dates';
 
 /** Number of cards that form the hero fan (first entries of projects.json). */
 const FAN = 5;
@@ -66,12 +67,8 @@ const FAN = 5;
         }
         <span class="card-body">
           <span class="mono card-meta"
-            >{{ num(i) }}@if (pr.year) {
-              · {{ pr.year }}
-            }@if (pr.wip) {
-              · {{ t().inProgress }}
-            }@if (pr.demoUrl) {
-              <span class="card-live">{{ t().project.live }}</span>
+            >{{ meta(pr, i) }}@if (pr.demoUrl) {
+              <span class="card-live"><span>{{ t().project.live }}</span></span>
             }</span
           >
           @let text = textOf(pr, lang());
@@ -117,6 +114,16 @@ export class ProjectsSection {
     } catch {
       /* Storage unavailable: focus is simply not restored. */
     }
+  }
+
+  /**
+   * Number, build period and status as one string, e.g. "02 · Oct – Dec 2026", so the
+   * line carries no trailing space that would count against the live marker.
+   */
+  protected meta(pr: Project, i: number): string {
+    const parts = [this.num(i), periodOf(pr, this.lang())];
+    if (pr.wip) parts.push(this.t().inProgress);
+    return parts.filter(Boolean).join(' · ');
   }
 
   protected num(i: number): string {

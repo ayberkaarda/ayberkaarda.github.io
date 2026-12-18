@@ -16,31 +16,43 @@ import { ui, type Lang } from '../i18n';
 import { person, profile } from '../profile';
 import { ProjectsService, type Project } from '../projects.service';
 import { RETURN_SLUG_KEY, textOf } from '../project-text';
+import { formatDay, periodOf } from '../project-dates';
 import { SeoService } from '../seo.service';
 import { MotionPrefService } from '../motion-pref';
 
 /** Page-local strings that have no shared i18n key. */
-const local: Record<Lang, { year: string; loading: string; loadError: string; notFound: string }> = {
+const local: Record<
+  Lang,
+  { year: string; started: string; lastCommit: string; loading: string; loadError: string; notFound: string }
+> = {
   en: {
     year: 'Year',
+    started: 'Started',
+    lastCommit: 'Last commit',
     loading: 'Loading',
     loadError: 'The project list could not be loaded. Please try again later.',
     notFound: 'This project does not exist or is no longer listed.',
   },
   tr: {
     year: 'Yıl',
+    started: 'Başlangıç',
+    lastCommit: 'Son commit',
     loading: 'Yükleniyor',
     loadError: 'Proje listesi yüklenemedi. Lütfen daha sonra tekrar dene.',
     notFound: 'Bu proje yok ya da artık listelenmiyor.',
   },
   fr: {
     year: 'Année',
+    started: 'Début',
+    lastCommit: 'Dernier commit',
     loading: 'Chargement',
     loadError: 'La liste des projets n’a pas pu être chargée. Réessayez plus tard.',
     notFound: 'Ce projet n’existe pas ou n’est plus présenté.',
   },
   de: {
     year: 'Jahr',
+    started: 'Beginn',
+    lastCommit: 'Letzter Commit',
     loading: 'Wird geladen',
     loadError: 'Die Projektliste konnte nicht geladen werden. Bitte später erneut versuchen.',
     notFound: 'Dieses Projekt existiert nicht oder wird nicht mehr gezeigt.',
@@ -79,8 +91,8 @@ const local: Record<Lang, { year: string; loading: string; loadError: string; no
         <header class="pp-head">
           <p class="label">
             {{ index() + 1 < 10 ? '0' : '' }}{{ index() + 1 }}
-            @if (pr.year) {
-              · {{ pr.year }}
+            @if (period(); as range) {
+              · {{ range }}
             }
             @if (pr.wip) {
               · {{ t().inProgress }}
@@ -93,7 +105,6 @@ const local: Record<Lang, { year: string; loading: string; loadError: string; no
               <a class="btn btn--primary" [href]="pr.demoUrl" target="_blank" rel="noopener">
                 {{ t().project.liveDemo }} <span aria-hidden="true">↗</span>
               </a>
-              <span class="pp-host mono">{{ host(pr.demoUrl) }}</span>
             </p>
           }
         </header>
@@ -161,7 +172,20 @@ const local: Record<Lang, { year: string; loading: string; loadError: string; no
         <div class="pp-body">
           <aside class="pp-meta">
             <dl>
-              @if (pr.year) {
+              @if (pr.startedOn || pr.updatedOn) {
+                @if (pr.startedOn; as day) {
+                  <div>
+                    <dt class="label">{{ l().started }}</dt>
+                    <dd class="mono"><time [attr.datetime]="day">{{ fullDay(day) }}</time></dd>
+                  </div>
+                }
+                @if (pr.updatedOn; as day) {
+                  <div>
+                    <dt class="label">{{ l().lastCommit }}</dt>
+                    <dd class="mono"><time [attr.datetime]="day">{{ fullDay(day) }}</time></dd>
+                  </div>
+                }
+              } @else if (pr.year) {
                 <div>
                   <dt class="label">{{ l().year }}</dt>
                   <dd class="mono">{{ pr.year }}</dd>
@@ -183,13 +207,6 @@ const local: Record<Lang, { year: string; loading: string; loadError: string; no
                 <dt class="label">{{ t().sections.links }}</dt>
                 <dd>
                   <ul role="list" class="pp-links">
-                    @if (pr.demoUrl) {
-                      <li>
-                        <a [href]="pr.demoUrl" rel="noopener" target="_blank">
-                          {{ t().project.liveDemo }} <span aria-hidden="true">↗</span>
-                        </a>
-                      </li>
-                    }
                     @if (pr.repoUrl) {
                       <li>
                         <a [href]="pr.repoUrl" rel="noopener" target="_blank">
@@ -283,6 +300,11 @@ export class ProjectPage {
   protected readonly project = computed(() => {
     const i = this.index();
     return i >= 0 ? this.all()![i] : undefined;
+  });
+  /** Build period for the header label, e.g. "Oct – Dec 2026"; the year when dates are missing. */
+  protected readonly period = computed(() => {
+    const pr = this.project();
+    return pr ? periodOf(pr, this.lang()) : '';
   });
   protected readonly text = computed(() => {
     const pr = this.project();
@@ -384,6 +406,10 @@ export class ProjectPage {
     });
   }
 
+  protected fullDay(day: string): string {
+    return formatDay(day, this.lang());
+  }
+
   protected nameOf(p: Project): string {
     return textOf(p, this.lang()).name;
   }
@@ -400,14 +426,6 @@ export class ProjectPage {
 
   protected demoPoster(demo: string): string {
     return demo.replace(/\.(gif|webp)$/i, '-poster.webp');
-  }
-
-  protected host(url: string): string {
-    try {
-      return new URL(url).host;
-    } catch {
-      return url;
-    }
   }
 
   protected repoName(url: string): string {

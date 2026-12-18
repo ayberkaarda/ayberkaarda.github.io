@@ -53,17 +53,9 @@
   font-size: var(--step-body);
 }
 
-/* Live deployment: the one filled action on the page, with the host it leads to. */
+/* Live deployment: the one filled action on the page. */
 .pp-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-1) var(--space-2);
   margin-top: var(--space-1);
-}
-
-.pp-host {
-  overflow-wrap: anywhere;
 }
 
 /* ---------- Screenshot ---------- */
