@@ -10,7 +10,20 @@ export type CertificateId =
   | 'introduction-to-evals'
   | 'tool-use-messages-api'
   | 'building-with-the-api'
-  | 'oracle-java-explorer';
+  | 'oracle-java-explorer'
+  | 'oracle-java-foundations'
+  | 'oci-architect-associate'
+  | 'agentic-ai-foundations'
+  | 'oci-ai-foundations'
+  | 'oci-ai-database-foundations'
+  | 'oci-foundations'
+  | 'ibm-web-development-fundamentals'
+  | 'ibm-ai-agents'
+  | 'ibm-ai-literacy'
+  | 'foundational-csharp'
+  | 'oracle-codex-foundations'
+  | 'oracle-cloud-tech-jumpstart'
+  | 'elements-of-ai';
 
 export interface Certificate {
   /** Stable key; titles, issuers and credential ids are shown as issued, in every language. */
@@ -19,12 +32,15 @@ export interface Certificate {
   issuer: string;
   /** Month of issue. */
   issued: [year: number, month: number];
+  /** Month the certification expires, for certifications that do. */
+  expires?: [year: number, month: number];
   credentialId: string | null;
   /** Public verification page; null when the issuer offers none. */
   url: string | null;
   skills: string[];
   /**
-   * Badge as the issuer renders it on its verification page: the base path of the images in
+   * Badge as the issuer renders it (its verification page, or the badge image the holder
+   * attached to the certification): the base path of the images in
    * public/ (`<badge>-320.webp` and `<badge>-640.webp`, made by scripts/optimize-images.mjs).
    * Null when the issuer publishes no badge image.
    */
@@ -92,6 +108,159 @@ const LIST: Certificate[] = [
       de: 'Java-Grundlagen: Programme schreiben und ausführen, Text und Zahlen, Klassen und Objekte. Lernpfad und Prüfung abgeschlossen.',
     },
   },
+  {
+    id: 'oracle-java-foundations',
+    title: 'Oracle Java Foundations',
+    issuer: 'Oracle',
+    issued: [2026, 11],
+    credentialId: null,
+    url: null,
+    skills: ['Java', 'OOP'],
+    badge: '/certificates/oracle-java-foundations',
+    note: {
+      en: 'Core Java language concepts and object-oriented programming. Learning path and assessment completed.',
+      tr: 'Java dilinin temel kavramları ve nesne yönelimli programlama. Öğrenme yolu ve değerlendirme tamamlandı.',
+      fr: 'Concepts fondamentaux du langage Java et programmation orientée objet. Parcours d’apprentissage et évaluation terminés.',
+      de: 'Grundlegende Konzepte der Sprache Java und objektorientierte Programmierung. Lernpfad und Prüfung abgeschlossen.',
+    },
+  },
+  {
+    id: 'oci-architect-associate',
+    title: 'Oracle Cloud Infrastructure Certified Architect Associate',
+    issuer: 'Oracle',
+    issued: [2026, 11],
+    expires: [2028, 11],
+    credentialId: '333463942OCI26CAA',
+    url: null,
+    skills: ['Oracle Cloud Infrastructure', 'Cloud Computing'],
+    badge: '/certificates/oci-architect-associate',
+  },
+  {
+    id: 'agentic-ai-foundations',
+    title: 'Agentic AI Certified Foundations Associate',
+    issuer: 'Oracle',
+    issued: [2026, 11],
+    expires: [2028, 11],
+    credentialId: '333463942AAI26OFA',
+    url: null,
+    skills: ['AI Agents', 'Generative AI'],
+    badge: '/certificates/agentic-ai-foundations',
+  },
+  {
+    id: 'oci-ai-foundations',
+    title: 'Oracle Cloud Infrastructure Certified AI Foundations Associate',
+    issuer: 'Oracle',
+    issued: [2026, 11],
+    expires: [2028, 11],
+    credentialId: '333463942OCI26AICFA',
+    url: null,
+    skills: ['Generative AI', 'Oracle Cloud Infrastructure'],
+    badge: '/certificates/oci-ai-foundations',
+  },
+  {
+    id: 'oci-ai-database-foundations',
+    title: 'Oracle AI Database Certified Foundations Associate',
+    issuer: 'Oracle',
+    issued: [2026, 11],
+    expires: [2028, 11],
+    credentialId: '333463942OCI26DCFA',
+    url: null,
+    skills: ['Oracle Database', 'Database Administration'],
+    badge: '/certificates/oci-ai-database-foundations',
+  },
+  {
+    id: 'oci-foundations',
+    title: 'Oracle Cloud Infrastructure Certified Foundations Associate',
+    issuer: 'Oracle',
+    issued: [2026, 11],
+    expires: [2028, 11],
+    credentialId: '333463942OCI26FNDCFA',
+    url: null,
+    skills: ['Oracle Cloud Infrastructure', 'Cloud Computing'],
+    badge: '/certificates/oci-foundations',
+  },
+  {
+    id: 'ibm-web-development-fundamentals',
+    title: 'Web Development Fundamentals',
+    issuer: 'IBM',
+    issued: [2026, 11],
+    credentialId: 'eb628b03-80ff-45af-82b7-77a4780c9c82',
+    url: 'https://www.credly.com/badges/eb628b03-80ff-45af-82b7-77a4780c9c82',
+    skills: ['Web Development', 'HTML', 'CSS', 'JavaScript'],
+    badge: '/certificates/ibm-web-development-fundamentals',
+  },
+  {
+    id: 'ibm-ai-agents',
+    title: 'Unleashing the Power of AI Agents',
+    issuer: 'IBM',
+    issued: [2026, 11],
+    credentialId: 'ALM-COURSE_3825456',
+    url: 'https://skills.yourlearning.ibm.com/certificate/ALM-COURSE_3825456',
+    skills: ['AI', 'AI Agents'],
+    badge: '/certificates/ibm-ai-agents',
+  },
+  {
+    id: 'ibm-ai-literacy',
+    title: 'AI Literacy',
+    issuer: 'IBM',
+    issued: [2026, 11],
+    credentialId: '58ca1c7d-15c9-4b8f-ad2f-88cbf4942f1e',
+    url: 'https://www.credly.com/badges/58ca1c7d-15c9-4b8f-ad2f-88cbf4942f1e',
+    skills: ['AI', 'AI Ethics'],
+    badge: '/certificates/ibm-ai-literacy',
+  },
+  {
+    id: 'foundational-csharp',
+    title: 'Foundational C# with Microsoft',
+    issuer: 'freeCodeCamp',
+    issued: [2026, 11],
+    credentialId: 'ayberkaarda-fcswm',
+    url: 'https://www.freecodecamp.org/certification/ayberkaarda/foundational-c-sharp-with-microsoft',
+    skills: ['C#', '.NET'],
+    badge: '/certificates/foundational-csharp',
+  },
+  {
+    id: 'oracle-codex-foundations',
+    title: 'Codex Foundations',
+    issuer: 'Oracle',
+    issued: [2026, 11],
+    credentialId: null,
+    url: null,
+    skills: ['AI', 'Machine Learning'],
+    badge: '/certificates/oracle-codex-foundations',
+    note: {
+      en: 'Foundational understanding of Codex, its core concepts and applications.',
+      tr: 'Codex’in temel kavramları ve uygulama alanları üzerine temel bilgi.',
+      fr: 'Compréhension de base de Codex, de ses concepts et de ses applications.',
+      de: 'Grundlegendes Verständnis von Codex, seinen Konzepten und Anwendungen.',
+    },
+  },
+  {
+    id: 'oracle-cloud-tech-jumpstart',
+    title: 'Cloud Tech Jumpstart: Training and Assessment',
+    issuer: 'Oracle',
+    issued: [2026, 11],
+    credentialId: null,
+    url: null,
+    skills: ['Cloud Computing', 'Oracle Cloud'],
+    badge: '/certificates/oracle-cloud-tech-jumpstart',
+    note: {
+      en: 'Foundational knowledge of cloud technologies and infrastructure. Training and assessment completed.',
+      tr: 'Bulut teknolojileri ve altyapısı üzerine temel bilgi. Eğitim ve değerlendirme tamamlandı.',
+      fr: 'Connaissances de base des technologies et de l’infrastructure cloud. Formation et évaluation terminées.',
+      de: 'Grundlagenwissen zu Cloud-Technologien und -Infrastruktur. Schulung und Prüfung abgeschlossen.',
+    },
+  },
+  {
+    id: 'elements-of-ai',
+    title: 'Introduction to AI (Elements of AI)',
+    issuer: 'University of Helsinki',
+    issued: [2026, 11],
+    credentialId: 'uz6t37fjn68',
+    url: 'https://certificates.mooc.fi/validate/uz6t37fjn68',
+    skills: ['AI', 'Machine Learning'],
+    badge: '/certificates/elements-of-ai',
+  },
 ];
 
 const monthKey = (c: Certificate) => c.issued[0] * 12 + c.issued[1];
@@ -117,7 +286,7 @@ export function badgeSrcset(badge: string): string {
 export const HIGHLIGHT_IDS: readonly CertificateId[] = [
   'building-with-the-api',
   'claude-code-in-action',
-  'mcp-advanced-topics',
+  'oci-architect-associate',
   'oracle-java-explorer',
 ];
 
@@ -144,6 +313,8 @@ export const CERT_TEXT: Record<
     verify: string;
     issued: string;
     credential: string;
+    /** Label of the expiry month. */
+    expires: string;
     all: (n: number) => string;
     home: string;
     count: (n: number) => string;
@@ -155,10 +326,11 @@ export const CERT_TEXT: Record<
     title: 'Certificates',
     intro: 'Courses and assessments completed, newest first. Each one links to the issuer’s own verification page where there is one.',
     description:
-      'Certificates of Ayberk Arda: Anthropic Academy courses on the Claude API, Claude Code and the Model Context Protocol, plus Java and responsive web design.',
+      'Certificates of Ayberk Arda: Oracle Cloud Infrastructure and AI certifications, Anthropic Academy courses on the Claude API, Claude Code and MCP, IBM SkillsBuild, freeCodeCamp and Elements of AI.',
     verify: 'Verify',
     issued: 'Issued',
     credential: 'Credential ID',
+    expires: 'Valid until',
     all: (n) => `All certificates (${n})`,
     home: 'Home',
     count: (n) => (n === 1 ? '1 certificate' : `${n} certificates`),
@@ -168,10 +340,11 @@ export const CERT_TEXT: Record<
     title: 'Sertifikalar',
     intro: 'Tamamlanan kurslar ve sınavlar, en yeniden eskiye. Varsa her biri, veren kurumun kendi doğrulama sayfasına bağlanır.',
     description:
-      'Ayberk Arda’nın sertifikaları: Claude API, Claude Code ve Model Context Protocol üzerine Anthropic Academy kursları, ayrıca Java ve duyarlı web tasarımı.',
+      'Ayberk Arda’nın sertifikaları: Oracle Cloud Infrastructure ve yapay zekâ sertifikaları, Claude API, Claude Code ve MCP üzerine Anthropic Academy kursları, IBM SkillsBuild, freeCodeCamp ve Elements of AI.',
     verify: 'Doğrula',
     issued: 'Veriliş',
     credential: 'Kimlik no',
+    expires: 'Geçerlilik',
     all: (n) => `Tüm sertifikalar (${n})`,
     home: 'Ana sayfa',
     count: (n) => `${n} sertifika`,
@@ -181,10 +354,11 @@ export const CERT_TEXT: Record<
     title: 'Certifications',
     intro: 'Cours et évaluations terminés, du plus récent au plus ancien. Chacun renvoie à la page de vérification de l’organisme quand elle existe.',
     description:
-      'Certifications d’Ayberk Arda : cours de l’Anthropic Academy sur l’API Claude, Claude Code et le Model Context Protocol, ainsi que Java et le responsive web design.',
+      'Certifications d’Ayberk Arda : certifications Oracle Cloud Infrastructure et IA, cours de l’Anthropic Academy sur l’API Claude, Claude Code et MCP, IBM SkillsBuild, freeCodeCamp et Elements of AI.',
     verify: 'Vérifier',
     issued: 'Obtenue',
     credential: 'Identifiant',
+    expires: 'Valable jusqu’en',
     all: (n) => `Toutes les certifications (${n})`,
     home: 'Accueil',
     count: (n) => (n === 1 ? '1 certification' : `${n} certifications`),
@@ -194,10 +368,11 @@ export const CERT_TEXT: Record<
     title: 'Zertifikate',
     intro: 'Abgeschlossene Kurse und Prüfungen, die neuesten zuerst. Wo es eine gibt, führt jedes zur Prüfseite des Ausstellers.',
     description:
-      'Zertifikate von Ayberk Arda: Kurse der Anthropic Academy zur Claude API, zu Claude Code und zum Model Context Protocol sowie Java und Responsive Webdesign.',
+      'Zertifikate von Ayberk Arda: Oracle-Cloud-Infrastructure- und KI-Zertifizierungen, Kurse der Anthropic Academy zur Claude API, zu Claude Code und MCP, IBM SkillsBuild, freeCodeCamp und Elements of AI.',
     verify: 'Prüfen',
     issued: 'Ausgestellt',
     credential: 'Zertifikats-ID',
+    expires: 'Gültig bis',
     all: (n) => `Alle Zertifikate (${n})`,
     home: 'Startseite',
     count: (n) => (n === 1 ? '1 Zertifikat' : `${n} Zertifikate`),
