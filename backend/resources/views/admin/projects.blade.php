@@ -41,6 +41,13 @@
   <h2>Siteye eklenmiş projeler ({{ $projects->count() }})</h2>
 
   @foreach ($projects as $p)
+    @php
+      $hasOldInput = old('project_id') == $p->id;
+      $fieldValue = static function (string $name, $default = null) use ($hasOldInput) {
+        $value = $hasOldInput ? old($name, $default) : $default;
+        return is_scalar($value) || $value === null ? $value : $default;
+      };
+    @endphp
     <div class="card">
       <div class="row" style="justify-content: space-between;">
         <strong>{{ $p->texts['en']['name'] ?? $p->slug }}</strong>
@@ -52,28 +59,29 @@
 
       <form method="post" action="{{ route('admin.projects.update', $p) }}">
         @csrf @method('PUT')
+        <input type="hidden" name="project_id" value="{{ $p->id }}">
         <div class="row" style="margin-top:.6rem;">
-          <label class="check"><input type="checkbox" name="visible" value="1" @checked($p->visible)> Görünür</label>
-          <label class="check"><input type="checkbox" name="featured" value="1" @checked($p->featured)> Öne çıkan</label>
-          <label class="check"><input type="checkbox" name="wip" value="1" @checked($p->wip)> Geliştiriliyor</label>
+          <label class="check"><input type="checkbox" name="visible" value="1" @checked($hasOldInput ? filter_var(old('visible'), FILTER_VALIDATE_BOOLEAN) : $p->visible)> Görünür</label>
+          <label class="check"><input type="checkbox" name="featured" value="1" @checked($hasOldInput ? filter_var(old('featured'), FILTER_VALIDATE_BOOLEAN) : $p->featured)> Öne çıkan</label>
+          <label class="check"><input type="checkbox" name="wip" value="1" @checked($hasOldInput ? filter_var(old('wip'), FILTER_VALIDATE_BOOLEAN) : $p->wip)> Geliştiriliyor</label>
         </div>
 
         <div class="grid">
-          <div><label>Sıra</label><input type="number" name="sort" min="0" value="{{ old('sort', $p->sort) }}"></div>
-          <div><label>Yıl</label><input type="number" name="year" value="{{ old('year', $p->year) }}"></div>
-          <div><label>Teknolojiler (virgülle)</label><input type="text" name="stack" value="{{ implode(', ', $p->stack ?? []) }}"></div>
+          <div><label>Sıra</label><input type="number" name="sort" min="0" value="{{ $fieldValue('sort', $p->sort) }}"></div>
+          <div><label>Yıl</label><input type="number" name="year" value="{{ $fieldValue('year', $p->year) }}"></div>
+          <div><label>Teknolojiler (virgülle)</label><input type="text" name="stack" value="{{ $fieldValue('stack', implode(', ', $p->stack ?? [])) }}"></div>
         </div>
 
         <div class="grid">
           <div>
-            <label>Canlı demo adresi (isteğe bağlı, yalnızca https)</label>
-            <input type="url" name="demo_url" maxlength="300" placeholder="https://proje.vercel.app"
-              value="{{ old('demo_url', $p->demo_url) }}">
+            <label for="demo-url-{{ $p->id }}">Canlı demo adresi (isteğe bağlı, yalnızca https)</label>
+            <input type="url" id="demo-url-{{ $p->id }}" name="demo_url" maxlength="255" placeholder="https://proje.vercel.app"
+              value="{{ $fieldValue('demo_url', $p->demo_url) }}">
           </div>
           <div>
-            <label>Demo kaydı (isteğe bağlı, assets-src/projects/demos içindeki .gif ya da animasyonlu .webp)</label>
-            <input type="text" name="demo" maxlength="100" pattern="[a-z0-9]+(-[a-z0-9]+)*\.(gif|webp)" placeholder="proje.gif"
-              value="{{ old('demo', $p->demo) }}">
+            <label for="demo-{{ $p->id }}">Demo kaydı (isteğe bağlı, assets-src/projects/demos içindeki .gif ya da animasyonlu .webp)</label>
+            <input type="text" id="demo-{{ $p->id }}" name="demo" maxlength="100" pattern="[a-z0-9]+(-[a-z0-9]+)*\.(gif|webp)" placeholder="proje.gif"
+              value="{{ $fieldValue('demo', $p->demo) }}">
           </div>
         </div>
 
@@ -84,16 +92,16 @@
             <div class="lang">
               <strong>{{ strtoupper($lang) }}</strong>
               <label>Ad</label>
-              <input type="text" name="texts[{{ $lang }}][name]" value="{{ $t['name'] ?? '' }}" required>
+              <input type="text" name="texts[{{ $lang }}][name]" value="{{ $fieldValue("texts.$lang.name", $t['name'] ?? '') }}" required>
               <label>Tek satır özet</label>
-              <input type="text" name="texts[{{ $lang }}][summary]" value="{{ $t['summary'] ?? '' }}" required>
+              <input type="text" name="texts[{{ $lang }}][summary]" value="{{ $fieldValue("texts.$lang.summary", $t['summary'] ?? '') }}" required>
               <label>Açıklama</label>
-              <textarea name="texts[{{ $lang }}][description]" required>{{ $t['description'] ?? '' }}</textarea>
+              <textarea name="texts[{{ $lang }}][description]" required>{{ $fieldValue("texts.$lang.description", $t['description'] ?? '') }}</textarea>
               <label>Öne çıkanlar (her satıra bir madde)</label>
-              <textarea name="texts[{{ $lang }}][highlights]">{{ implode("\n", $t['highlights'] ?? []) }}</textarea>
+              <textarea name="texts[{{ $lang }}][highlights]">{{ $fieldValue("texts.$lang.highlights", implode("\n", $t['highlights'] ?? [])) }}</textarea>
               <label>Detay (isteğe bağlı, en fazla 6000 karakter)</label>
               <textarea name="texts[{{ $lang }}][details]" rows="10" maxlength="6000"
-                placeholder="## Genel bakış&#10;Boş satırla ayrılan paragraflar.&#10;&#10;## Mimari&#10;- Madde bir&#10;- Madde iki&#10;&#10;Yalnızca ## başlık, paragraf ve - madde; başka biçim yorumlanmaz.">{{ $t['details'] ?? '' }}</textarea>
+                placeholder="## Genel bakış&#10;Boş satırla ayrılan paragraflar.&#10;&#10;## Mimari&#10;- Madde bir&#10;- Madde iki&#10;&#10;Yalnızca ## başlık, paragraf ve - madde; başka biçim yorumlanmaz.">{{ $fieldValue("texts.$lang.details", $t['details'] ?? '') }}</textarea>
             </div>
           @endforeach
         </details>

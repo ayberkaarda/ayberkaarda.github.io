@@ -82,6 +82,9 @@ class ProjectController extends Controller
 
     public function update(Request $request, PortfolioProject $project): RedirectResponse
     {
+        // Scope flashed form input to the project identified by the update route.
+        $request->merge(['project_id' => $project->id]);
+
         // Browsers submit textarea line breaks as CRLF; the length limit applies to the normalized text.
         $input = $request->input('texts');
         if (is_array($input)) {
@@ -98,7 +101,21 @@ class ProjectController extends Controller
             'year' => ['nullable', 'integer', 'min:2000', 'max:2100'],
             'stack' => ['nullable', 'string', 'max:300'],
             // Live deployment: https only, a plain host (no user info) and no whitespace.
-            'demo_url' => ['nullable', 'string', 'max:300', 'url:https', 'regex:'.self::DEMO_URL_PATTERN],
+            'demo_url' => [
+                'bail', 'nullable', 'string', 'max:255', 'url:https', 'regex:'.self::DEMO_URL_PATTERN,
+                function (string $attribute, string $value, \Closure $fail): void {
+                    $parts = parse_url($value);
+                    $host = rtrim($parts['host'] ?? '', '.');
+                    $suffix = strrchr($host, '.');
+                    $port = $parts['port'] ?? null;
+
+                    // Browsers treat a numeric final label as an IPv4 address, including hex forms.
+                    if ($suffix === false || preg_match('/\A\.(?:[0-9]+|0x[0-9a-f]*)\z/i', $suffix)
+                        || ($port !== null && ($port < 1 || $port > 65535))) {
+                        $fail('Canlı demo adresi bir alan adı kullanmalı ve varsa bağlantı noktası 1 ile 65535 arasında olmalıdır.');
+                    }
+                },
+            ],
             // Source recording in frontend/assets-src/projects/demos, e.g. "chokepoint.gif" or an animated "rankwise.webp".
             'demo' => ['nullable', 'string', 'max:100', 'regex:'.self::DEMO_FILE_PATTERN],
             'texts' => ['required', 'array'],
