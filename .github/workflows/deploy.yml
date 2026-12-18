@@ -88,6 +88,23 @@ jobs:
               });
             }
           });
+          // Optional live deployment: an absolute https URL without user info.
+          if (p.demoUrl !== undefined && p.demoUrl !== null) {
+            let url = null;
+            try { url = typeof p.demoUrl === "string" ? new URL(p.demoUrl) : null; } catch (e) { url = null; }
+            if (!url || url.protocol !== "https:" || url.username || url.password || /\s/.test(p.demoUrl)) errors.push(id + ": invalid demoUrl " + JSON.stringify(p.demoUrl));
+          }
+          // Optional demo recording: the site loads <name>.webp and <name>-poster.webp (demoAnim/demoPoster in pages/project.ts).
+          if (p.demo !== undefined && p.demo !== null) {
+            if (typeof p.demo !== "string" || !/^\/projects\/demos\/[a-z0-9-]+\.(gif|webp)$/.test(p.demo)) errors.push(id + ": unexpected demo path " + JSON.stringify(p.demo));
+            else {
+              const rel = p.demo.replace(/^\//, "");
+              [rel.replace(/\.(gif|webp)$/, ".webp"), rel.replace(/\.(gif|webp)$/, "-poster.webp")].forEach((f) => {
+                const target = root + "/" + f;
+                if (!fs.existsSync(target) || !fs.statSync(target).isFile()) errors.push(id + ": missing " + target);
+              });
+            }
+          }
           if (typeof p.image !== "string") { errors.push(id + ": image missing"); return; }
           if (!/^\/projects\/[a-z0-9-]+\.[A-Za-z]+$/.test(p.image)) { errors.push(id + ": unexpected image path " + JSON.stringify(p.image)); return; }
           // Same derivation as the site: full() in pages/project.ts, thumb() in pages/home.ts.
