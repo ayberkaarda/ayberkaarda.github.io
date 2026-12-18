@@ -429,7 +429,7 @@
     "year": 2026,
     "startedOn": "2026-10-20",
     "updatedOn": "2026-12-09",
-    "wip": true,
+    "wip": false,
     "stack": [
       "Laravel 13",
       "PHP 8.4",
