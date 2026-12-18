@@ -19,7 +19,11 @@ import { THEMES, THEME_TEXT, ThemeService, type Theme } from './theme';
 import { ThemeIcon } from './theme-icon';
 import { MotionPrefService } from './motion-pref';
 
-const SECTIONS = ['projects', 'experience', 'skills', 'contact'] as const;
+/**
+ * Home sections in page order. Certificates also has a page of its own: on the home page its
+ * entry scrolls to the section like the others, elsewhere it opens that page.
+ */
+const SECTIONS = ['projects', 'experience', 'certificates', 'skills', 'contact'] as const;
 
 /** Scroll distance after which the desktop bar condenses into the pill. */
 const PILL_AT = 80;
@@ -53,10 +57,10 @@ const LANG_KEY = 'lang-pref';
               @for (s of sections(); track s.id) {
                 <li>
                   <a
-                    [routerLink]="target()"
-                    [fragment]="s.id"
+                    [routerLink]="s.page ?? target()"
+                    [fragment]="s.page ? undefined : s.id"
                     [class.active]="active() === s.id"
-                    [attr.aria-current]="active() === s.id ? 'location' : null"
+                    [attr.aria-current]="active() === s.id ? current() : null"
                     >{{ s.label }}</a
                   >
                 </li>
@@ -156,6 +160,7 @@ const LANG_KEY = 'lang-pref';
         [items]="sections()"
         [target]="target()"
         [active]="active()"
+        [current]="current()"
       />
     </header>
     <ng-template #motionSwitch>
@@ -176,7 +181,7 @@ export class SiteHeader {
   readonly rest = input<string[]>([]);
   /** On the home page section links scroll; elsewhere they go back to it. */
   readonly inHome = input(false);
-  /** Id of the section currently in view (home page only). */
+  /** Id of the section currently in view on the home page, or of the page being shown. */
   readonly active = input('');
 
   protected readonly person = person;
@@ -195,8 +200,14 @@ export class SiteHeader {
 
   protected readonly target = computed(() => (this.inHome() ? [] : ['/', this.lang()]));
   protected readonly sections = computed(() =>
-    SECTIONS.map((id) => ({ id, label: this.t().nav[id] })),
+    SECTIONS.map((id) => ({
+      id,
+      label: this.t().nav[id],
+      page: id === 'certificates' && !this.inHome() ? ['/', this.lang(), 'certificates'] : undefined,
+    })),
   );
+  /** On the home page the active entry is the section in view; elsewhere it is the page shown. */
+  protected readonly current = computed(() => (this.inHome() ? 'location' : 'page'));
   /** On the home page, a language switch lands on the section being read. */
   protected readonly keepAt = computed(() =>
     this.inHome() && this.scrolled() && this.active() ? this.active() : undefined,

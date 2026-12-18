@@ -12,6 +12,11 @@ export const routes: Routes = [
     children: [
       { path: '', component: HomePage },
       { path: 'projects/:slug', component: ProjectPage },
+      // Loaded on demand: the home page only needs the highlights.
+      {
+        path: 'certificates',
+        loadComponent: () => import('./pages/certificates').then((m) => m.CertificatesPage),
+      },
     ],
   })),
   { path: '**', redirectTo: '' },

@@ -7,6 +7,8 @@ import { ThemeIcon } from './theme-icon';
 export interface MenuItem {
   id: string;
   label: string;
+  /** Router commands of a page of its own; section items link to a fragment of `target`. */
+  page?: string[];
 }
 
 const FOCUSABLE = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
@@ -40,10 +42,10 @@ const FOCUSABLE = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1
             <li>
               <a
                 class="m-menu__link"
-                [routerLink]="target()"
-                [fragment]="s.id"
+                [routerLink]="s.page ?? target()"
+                [fragment]="s.page ? undefined : s.id"
                 [class.active]="active() === s.id"
-                [attr.aria-current]="active() === s.id ? 'location' : null"
+                [attr.aria-current]="active() === s.id ? current() : null"
                 (click)="close()"
                 >{{ s.label }}</a
               >
@@ -74,6 +76,8 @@ export class MobileMenu {
   /** routerLink commands for the section links (fragment is added per item). */
   readonly target = input<string[]>([]);
   readonly active = input('');
+  /** aria-current value for the active item: a section in view, or the page being shown. */
+  readonly current = input<'location' | 'page'>('location');
 
   protected readonly t = computed(() => ui[this.lang()]);
   protected readonly tt = computed(() => THEME_TEXT[this.lang()]);
