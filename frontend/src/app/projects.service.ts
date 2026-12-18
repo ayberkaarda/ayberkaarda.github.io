@@ -28,10 +28,30 @@ export interface Project {
   year: number | null;
   wip: boolean;
   image: string | null;
+  /** Live deployment (https only); missing or null when there is none. */
+  demoUrl?: string | null;
+  /**
+   * Animated recording, exported as /projects/demos/<name>.gif or .webp. The site shows
+   * <name>.webp (animated) and <name>-poster.webp (first frame) next to it.
+   */
+  demo?: string | null;
   stack: string[];
   repoUrl: string;
   extraRepoUrls: string[];
   texts: Record<Lang, ProjectText>;
+}
+
+const DEMO_PATH = /^\/projects\/demos\/[a-z0-9-]+\.(gif|webp)$/;
+
+/** Only absolute https URLs without user info are linked; anything else is dropped. */
+function safeDemoUrl(value: unknown): string | null {
+  if (typeof value !== 'string') return null;
+  try {
+    const url = new URL(value);
+    return url.protocol === 'https:' && !url.username && !url.password ? url.href : null;
+  } catch {
+    return null;
+  }
 }
 
 /**
@@ -46,7 +66,13 @@ export class ProjectsService {
   readonly projects = toSignal(
     this.http.get<{ projects: Project[] }>('data/projects.json').pipe(
       map((res): Project[] =>
-        res.projects.map((p) => ({ ...p, image: p.image?.replace(/^\//, '') ?? null })),
+        res.projects.map((p) => ({
+          ...p,
+          image: p.image?.replace(/^\//, '') ?? null,
+          demoUrl: safeDemoUrl(p.demoUrl),
+          demo:
+            typeof p.demo === 'string' && DEMO_PATH.test(p.demo) ? p.demo.replace(/^\//, '') : null,
+        })),
       ),
       catchError(() => of([] as Project[])),
     ),

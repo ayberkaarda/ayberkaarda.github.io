@@ -47,7 +47,19 @@ export interface UiStrings {
   contact: { title: string };
   motion: { label: string; on: string; off: string };
   /** Short count label next to a skill, e.g. 3 -> '3 projects'. */
-  project: { prev: string; next: string; original: string };
+  project: {
+    prev: string;
+    next: string;
+    original: string;
+    /** Action that opens the deployed project. */
+    liveDemo: string;
+    /** Short marker on a home card whose project has a live deployment. */
+    live: string;
+    /** Caption of the animated demo recording. */
+    demo: string;
+    playDemo: string;
+    pauseDemo: string;
+  };
 }
 
 export const ui: Record<Lang, UiStrings> = {
@@ -88,7 +100,16 @@ export const ui: Record<Lang, UiStrings> = {
     lang: { label: 'Choose language' },
     contact: { title: 'Let’s talk' },
     motion: { label: 'Animations', on: 'On', off: 'Off' },
-    project: { prev: 'Previous project', next: 'Next project', original: 'Open full-size image' },
+    project: {
+      prev: 'Previous project',
+      next: 'Next project',
+      original: 'Open full-size image',
+      liveDemo: 'Live demo',
+      live: 'Live',
+      demo: 'Demo',
+      playDemo: 'Play demo',
+      pauseDemo: 'Pause demo',
+    },
   },
   tr: {
     skip: 'İçeriğe geç',
@@ -128,7 +149,16 @@ export const ui: Record<Lang, UiStrings> = {
     lang: { label: 'Dil seç' },
     contact: { title: 'Konuşalım' },
     motion: { label: 'Animasyon', on: 'Açık', off: 'Kapalı' },
-    project: { prev: 'Önceki proje', next: 'Sonraki proje', original: 'Görseli tam boyutta aç' },
+    project: {
+      prev: 'Önceki proje',
+      next: 'Sonraki proje',
+      original: 'Görseli tam boyutta aç',
+      liveDemo: 'Canlı demo',
+      live: 'Canlı',
+      demo: 'Demo',
+      playDemo: 'Demoyu oynat',
+      pauseDemo: 'Demoyu duraklat',
+    },
   },
   fr: {
     skip: 'Aller au contenu',
@@ -168,7 +198,16 @@ export const ui: Record<Lang, UiStrings> = {
     lang: { label: 'Choisir la langue' },
     contact: { title: 'Parlons-en' },
     motion: { label: 'Animations', on: 'Activées', off: 'Désactivées' },
-    project: { prev: 'Projet précédent', next: 'Projet suivant', original: 'Ouvrir l’image en taille réelle' },
+    project: {
+      prev: 'Projet précédent',
+      next: 'Projet suivant',
+      original: 'Ouvrir l’image en taille réelle',
+      liveDemo: 'Démo en ligne',
+      live: 'En ligne',
+      demo: 'Démo',
+      playDemo: 'Lire la démo',
+      pauseDemo: 'Mettre la démo en pause',
+    },
   },
   de: {
     skip: 'Zum Inhalt springen',
@@ -208,7 +247,16 @@ export const ui: Record<Lang, UiStrings> = {
     lang: { label: 'Sprache wählen' },
     contact: { title: 'Sprechen wir' },
     motion: { label: 'Animationen', on: 'An', off: 'Aus' },
-    project: { prev: 'Vorheriges Projekt', next: 'Nächstes Projekt', original: 'Bild in Originalgröße öffnen' },
+    project: {
+      prev: 'Vorheriges Projekt',
+      next: 'Nächstes Projekt',
+      original: 'Bild in Originalgröße öffnen',
+      liveDemo: 'Live-Demo',
+      live: 'Live',
+      demo: 'Demo',
+      playDemo: 'Demo abspielen',
+      pauseDemo: 'Demo pausieren',
+    },
   },
 };
 

@@ -53,6 +53,19 @@
   font-size: var(--step-body);
 }
 
+/* Live deployment: the one filled action on the page, with the host it leads to. */
+.pp-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-2);
+  margin-top: var(--space-1);
+}
+
+.pp-host {
+  overflow-wrap: anywhere;
+}
+
 /* ---------- Screenshot ---------- */
 .pp-shot {
   margin-top: var(--space-4);
@@ -87,6 +100,63 @@
 }
 
 .pp-original:hover {
+  color: var(--accent);
+}
+
+/* ---------- Demo recording ---------- */
+.pp-demo__frame {
+  position: relative;
+}
+
+.pp-demo--paused .pp-demo__frame {
+  cursor: pointer;
+}
+
+/* Play mark over the still poster; decorative, the caption button carries the label. */
+.pp-demo__badge {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  padding-left: 4px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  color: var(--fg);
+  font-size: 1.25rem;
+  line-height: 1;
+  translate: -50% -50%;
+  pointer-events: none;
+  transition: border-color var(--t-fast) var(--ease-std), color var(--t-fast) var(--ease-std);
+}
+
+.pp-demo__frame:hover .pp-demo__badge {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.pp-demo figcaption {
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-2);
+  padding-left: var(--space-1);
+}
+
+.pp-demo__toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: 44px;
+  padding-inline: var(--space-1);
+  border: 0;
+  background: none;
+  color: var(--fg-2);
+  cursor: pointer;
+}
+
+.pp-demo__toggle:hover {
   color: var(--accent);
 }
 
@@ -256,6 +326,10 @@
 
   .pp-shot {
     padding: var(--space-1);
+  }
+
+  .pp-shot + .pp-shot {
+    margin-top: var(--space-3);
   }
 }
 
